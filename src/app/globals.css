@@ -53,12 +53,12 @@ html.dark {
   --color-text-muted: #9898b8;
   --color-text-light: #7070a0;
 
-  --color-section-hero: #1a1a2e;
-  --color-section-about: #16162a;
-  --color-section-experience: #1a3a2e;
-  --color-section-projects: #2a2440;
-  --color-section-writing: #2a1a20;
-  --color-section-contact: #3a3420;
+  --color-section-hero: #0c0c18;
+  --color-section-about: #1c2030;
+  --color-section-experience: #14261c;
+  --color-section-projects: #1e1634;
+  --color-section-writing: #241a2c;
+  --color-section-contact: #161c20;
 
   --color-border: #e8e8f0;
   --color-shadow: #000000;

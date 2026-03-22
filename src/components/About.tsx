@@ -4,7 +4,14 @@ import { motion } from "framer-motion";
 
 const SKILLS = {
   Languages: ["Python", "TypeScript", "Kotlin", "Go", "SQL", "C/C++"],
-  Frameworks: ["React", "Django", "Android Native", "Angular", "FastAPI", "Node.js"],
+  Frameworks: [
+    "React",
+    "Django",
+    "Android Native",
+    "Angular",
+    "FastAPI",
+    "Node.js",
+  ],
   Infrastructure: ["Docker", "Kubernetes", "GCP", "AWS", "Redis", "Terraform"],
 };
 
@@ -19,7 +26,10 @@ const SKILL_COLORS = [
 
 export default function About() {
   return (
-    <section id="about" className="relative w-full overflow-hidden bg-section-about py-32 lg:py-44">
+    <section
+      id="about"
+      className="relative w-full overflow-hidden bg-section-about py-32 lg:py-44"
+    >
       {/* Decorative background shapes */}
       <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-mint/10 lg:h-96 lg:w-96" />
       <div className="pointer-events-none absolute -left-10 bottom-20 h-32 w-32 rotate-12 bg-sunbeam/10 lg:h-48 lg:w-48" />
@@ -61,16 +71,16 @@ export default function About() {
             </h2>
             <p className="mt-10 text-lg leading-[1.8] text-text-muted lg:text-xl lg:leading-[1.8]">
               I studied Computer Science at{" "}
-              <strong className="font-600 text-dark">LUMS</strong> and have been
-              building software professionally since 2021. I&apos;m drawn to the
-              intersection of clean architecture, developer experience, and
-              products that genuinely solve problems.
+              <strong className="font-600 text-dark">LUMS </strong> and have
+              been building software professionally since 2021. I&apos;m drawn
+              to the intersection of clean architecture, developer experience,
+              and products that genuinely solve problems.
             </p>
             <p className="mt-6 text-lg leading-[1.8] text-text-muted lg:text-xl lg:leading-[1.8]">
-              Currently at <strong className="font-600 text-dark">Tajir</strong>,
-              I architect backend systems using Domain-Driven Design, ship native
-              Android experiences, and lead teams — all while maintaining a
-              test-driven approach to development.
+              Currently at <strong className="font-600 text-dark">Tajir</strong>
+              , I architect backend systems using Domain-Driven Design, ship
+              native Android experiences, and lead teams — all while maintaining
+              a test-driven approach to development.
             </p>
             <p className="mt-6 text-lg leading-[1.8] text-text-muted lg:text-xl lg:leading-[1.8]">
               I also contribute to open source (PandasAI, ng-select) and have
@@ -101,7 +111,11 @@ export default function About() {
                       <motion.span
                         key={skill}
                         whileHover={{ scale: 1.08, y: -2 }}
-                        transition={{ type: "spring", stiffness: 400, damping: 17 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 400,
+                          damping: 17,
+                        }}
                         className={`cursor-default rounded-lg border-2 border-dark/12 bg-bg px-4 py-2 font-mono text-sm font-400 text-dark transition-colors duration-200 ${SKILL_COLORS[i % SKILL_COLORS.length]}`}
                       >
                         {skill}
