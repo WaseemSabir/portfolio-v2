@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 
-const SECTIONS = ["hero", "about", "experience", "work", "writing", "contact"];
+const SECTIONS = ["hero", "about", "experience", "projects", "writing", "contact"];
 
 export function useActiveSection() {
   const [active, setActive] = useState("hero");

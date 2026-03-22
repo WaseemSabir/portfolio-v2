@@ -3,30 +3,32 @@
 import { motion } from "framer-motion";
 import experiences from "@/data/experience.json";
 
+const ACCENT_COLORS = ["bg-coral", "bg-lavender", "bg-sky", "bg-sunbeam"];
+
 export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative w-full overflow-hidden bg-section-experience py-32 lg:py-44"
+      className="relative w-full overflow-hidden bg-section-experience px-8 py-24 lg:px-16 lg:py-32"
     >
       {/* Decorative */}
       <div className="pointer-events-none absolute -right-16 top-16 h-48 w-48 rounded-full border-[4px] border-dark/10 lg:h-72 lg:w-72" />
       <div className="pointer-events-none absolute -left-8 bottom-24 h-24 w-24 rotate-45 bg-dark/5 lg:h-40 lg:w-40" />
 
-      <div className="relative mx-auto max-w-5xl px-6">
+      <div className="relative mx-auto max-w-[1400px]">
         <motion.div
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5 }}
-          className="mb-20"
+          className="mb-10 lg:mb-14"
         >
           <span className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider text-mint uppercase">
             Experience
           </span>
         </motion.div>
 
-        <div className="space-y-12">
+        <div className="space-y-6">
           {experiences.map((exp, i) => (
             <motion.div
               key={exp.id}
@@ -38,55 +40,65 @@ export default function Experience() {
                 duration: 0.6,
                 ease: [0.25, 0.1, 0.25, 1],
               }}
-              className="brutal-card rounded-2xl bg-bg p-8 lg:p-12"
+              whileHover={{ y: -6, scale: 1.01 }}
+              whileTap={{ scale: 0.995 }}
+              style={{ cursor: "default" }}
             >
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <h3 className="font-heading text-3xl font-800 text-dark lg:text-4xl">
-                      {exp.company}
-                    </h3>
-                    {exp.badge && (
-                      <span className="tag-tilt-alt rounded-md border-2 border-always-dark bg-sunbeam px-3 py-1 font-mono text-xs font-500 text-always-dark">
-                        {exp.badge}
+              <div className="group relative overflow-hidden rounded-2xl border-[2.5px] border-dark bg-bg shadow-brutal transition-shadow duration-300 hover:shadow-brutal-hover">
+                {/* Left accent bar */}
+                <div
+                  className={`absolute left-0 top-0 h-full w-1.5 ${ACCENT_COLORS[i % ACCENT_COLORS.length]} transition-all duration-300 group-hover:w-2.5`}
+                />
+
+                <div className="p-6 pl-8 lg:p-8 lg:pl-10">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h3 className="font-heading text-2xl font-800 text-dark lg:text-3xl">
+                          {exp.company}
+                        </h3>
+                        {exp.badge && (
+                          <span className="tag-tilt-alt rounded-md border-2 border-always-dark bg-sunbeam px-3 py-1 font-mono text-xs font-500 text-always-dark">
+                            {exp.badge}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1.5 font-heading text-base font-600 text-dark/70 lg:text-lg">
+                        {exp.role}
+                      </p>
+                    </div>
+                    <div className="flex flex-col items-start gap-1.5 sm:items-end sm:text-right">
+                      <span className="rounded-md bg-dark/5 px-3 py-1 font-mono text-sm font-500 text-dark">
+                        {exp.period}
                       </span>
-                    )}
+                      <span className="text-sm text-text-muted">
+                        {exp.location}
+                      </span>
+                    </div>
                   </div>
-                  <p className="mt-2 font-heading text-lg font-600 text-dark/70">
-                    {exp.role}
-                  </p>
-                  <p className="mt-1 text-base text-text-muted italic">
-                    {exp.subtitle}
-                  </p>
-                </div>
-                <div className="flex flex-col items-start gap-2 sm:items-end sm:text-right">
-                  <span className="rounded-md bg-dark/5 px-4 py-1.5 font-mono text-sm font-500 text-dark">
-                    {exp.period}
-                  </span>
-                  <span className="text-sm text-text-muted">{exp.location}</span>
-                </div>
-              </div>
 
-              <ul className="mt-8 space-y-4">
-                {exp.highlights.map((highlight) => (
-                  <li key={highlight} className="flex items-start gap-4">
-                    <span className="mt-[10px] h-2.5 w-2.5 shrink-0 rounded-full bg-coral" />
-                    <span className="text-base leading-relaxed text-dark/80 lg:text-[17px]">
-                      {highlight}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                  <ul className="mt-5 space-y-3">
+                    {exp.highlights.map((highlight) => (
+                      <li key={highlight} className="flex items-start gap-3">
+                        <span className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-coral transition-transform duration-300 group-hover:scale-125" />
+                        <span className="text-[15px] leading-relaxed text-dark/80">
+                          {highlight}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                {exp.tech.map((t) => (
-                  <span
-                    key={t}
-                    className="rounded-md border-2 border-dark/15 bg-mint/20 px-4 py-1.5 font-mono text-xs font-500 text-dark"
-                  >
-                    {t}
-                  </span>
-                ))}
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {exp.tech.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-md border-2 border-dark/15 bg-mint/20 px-3 py-1 font-mono text-xs font-500 text-dark transition-colors duration-300 group-hover:border-dark/25 group-hover:bg-mint/30"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
             </motion.div>
           ))}

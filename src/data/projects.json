@@ -6,7 +6,8 @@
       "tagline": "Zero-knowledge encrypted digital vault",
       "description": "Built a zero-knowledge encrypted digital vault for estate planning on Firebase, with client-side encryption and per-recipient access control — keys never leave the user's device. Includes Pulse Check, an automated liveness verification system triggering multi-step beneficiary disclosure upon confirmed inactivity.",
       "tech": ["Angular", "TypeScript", "Node.js", "Serverless", "Firebase"],
-      "color": "mint"
+      "color": "mint",
+      "link": "https://github.com/waseemsabir/SafeHerit"
     },
     {
       "id": "managemydojo",
@@ -14,7 +15,8 @@
       "tagline": "SaaS for martial arts schools",
       "description": "A SaaS platform used by martial arts schools to manage billing, attendance, video courses, and shop sales. Full-stack build with Stripe integration for payments and Docker for deployment.",
       "tech": ["React", "TypeScript", "Django REST", "Stripe", "PostgreSQL", "Docker"],
-      "color": "coral"
+      "color": "coral",
+      "link": "https://github.com/waseemsabir/ManageMyDojo"
     },
     {
       "id": "debloatbench",
@@ -22,37 +24,50 @@
       "tagline": "Published at ESORICS 2023",
       "description": "Co-authored research paper 'SoK: A Tale of Reduction, Security, and Correctness' with SRI International, Georgia Tech, Stony Brook & U. of Arizona. Built a benchmarking framework for evaluating C/C++ software debloating tools.",
       "tech": ["C/C++", "Research", "Security", "Benchmarking"],
-      "color": "lavender"
+      "color": "sky",
+      "link": "https://github.com/waseemsabir/DebloatBench"
     }
   ],
   "other": [
     {
       "id": "pandasai",
       "title": "PandasAI",
-      "description": "Added Gemini and Google LLM integrations to an open-source AI data analysis library",
-      "metric": "23K+ GitHub stars",
-      "tech": ["Python", "LLM", "AI"]
+      "tagline": "Open-source AI data analysis",
+      "description": "Added Gemini and Google LLM integrations to an open-source AI data analysis library.",
+      "metric": "23K+ ★",
+      "tech": ["Python", "LLM", "AI"],
+      "color": "sunbeam",
+      "link": "https://github.com/sinaptik-ai/pandas-ai"
     },
     {
       "id": "ng-select",
       "title": "ng-select",
-      "description": "Fixed keyboard navigation bugs in a popular Angular select component",
-      "metric": "400K+ weekly npm downloads",
-      "tech": ["Angular", "TypeScript"]
+      "tagline": "Popular Angular select component",
+      "description": "Fixed keyboard navigation bugs in a popular Angular select component.",
+      "metric": "400K+ npm",
+      "tech": ["Angular", "TypeScript"],
+      "color": "mint",
+      "link": "https://github.com/ng-select/ng-select"
     },
     {
       "id": "battery-helper",
       "title": "BatteryPermissionHelper",
-      "description": "Created and maintained a library for whitelisting Android apps in battery optimization settings",
-      "metric": "20K+ downloads",
-      "tech": ["Android", "Kotlin"]
+      "tagline": "Android battery optimization library",
+      "description": "Created and maintained a library for whitelisting Android apps in battery optimization settings.",
+      "metric": "20K+ DLs",
+      "tech": ["Android", "Kotlin"],
+      "color": "coral",
+      "link": "https://github.com/waseemsabir/BatteryPermissionHelper"
     },
     {
       "id": "hackathon",
       "title": "Blockchain Marketplace",
+      "tagline": "IEEE & Stacks Hackathon winner",
       "description": "Won IEEE & Stacks Hackathon (2021) — 1st out of 75 teams. Implemented marketplace on custom blockchain.",
       "metric": "1st Place",
-      "tech": ["Blockchain", "Web3"]
+      "tech": ["Blockchain", "Web3"],
+      "color": "sky",
+      "link": "https://github.com/waseemsabir"
     }
   ]
 }

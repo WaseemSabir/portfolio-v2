@@ -8,7 +8,7 @@ import ThemeToggle from "./ThemeToggle";
 const NAV_ITEMS = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
-  { id: "work", label: "Work" },
+  { id: "projects", label: "Projects" },
   { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },
 ];
