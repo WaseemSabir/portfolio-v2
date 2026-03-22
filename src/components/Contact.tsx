@@ -32,7 +32,7 @@ export default function Contact() {
         <motion.div
           animate={{ y: [0, -12, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-20 left-10 h-16 w-16 rounded-full bg-coral/20 lg:h-24 lg:w-24"
+          className="absolute right-16 bottom-12 h-16 w-16 rounded-full bg-coral/20 lg:right-24 lg:bottom-16 lg:h-24 lg:w-24"
         />
       </div>
 
