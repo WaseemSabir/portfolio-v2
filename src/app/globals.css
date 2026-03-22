@@ -1,0 +1,154 @@
+@import url("https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #fafaf9;
+  --color-dark: #1a1a2e;
+  --color-dark-soft: #2d2d44;
+  --color-text: #1a1a2e;
+  --color-text-muted: #64648b;
+  --color-text-light: #9494b8;
+
+  --color-mint: #6ee7b7;
+  --color-mint-deep: #34d399;
+  --color-coral: #fb7185;
+  --color-coral-deep: #f43f5e;
+  --color-lavender: #c4b5fd;
+  --color-lavender-deep: #a78bfa;
+  --color-sunbeam: #fde68a;
+  --color-sunbeam-deep: #fbbf24;
+  --color-sky: #7dd3fc;
+  --color-sky-deep: #38bdf8;
+  --color-peach: #fecdd3;
+
+  --color-section-hero: #1a1a2e;
+  --color-section-about: #fafaf9;
+  --color-section-experience: #6ee7b7;
+  --color-section-projects: #c4b5fd;
+  --color-section-contact: #fde68a;
+
+  --color-border: #1a1a2e;
+
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-heading: "Syne", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  --shadow-brutal: 6px 6px 0px #1a1a2e;
+  --shadow-brutal-sm: 4px 4px 0px #1a1a2e;
+  --shadow-brutal-hover: 8px 8px 0px #1a1a2e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.7;
+}
+
+::selection {
+  background-color: var(--color-mint);
+  color: var(--color-dark);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-dark);
+  border-radius: 0;
+}
+
+/* Utility animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dash {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Stacked card/button utility */
+.brutal-card {
+  border: 2.5px solid var(--color-dark);
+  box-shadow: var(--shadow-brutal);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.brutal-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-brutal-hover);
+}
+
+.brutal-btn {
+  border: 2.5px solid var(--color-dark);
+  box-shadow: var(--shadow-brutal-sm);
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.brutal-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--color-dark);
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--color-dark);
+}
+
+/* Animated link underline */
+.link-fancy {
+  position: relative;
+  text-decoration: none;
+}
+
+.link-fancy::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--color-coral);
+  border-radius: 2px;
+  transition: width 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.link-fancy:hover::after {
+  width: 100%;
+}
+
+/* Tag rotation */
+.tag-tilt {
+  transform: rotate(-2deg);
+}
+
+.tag-tilt-alt {
+  transform: rotate(2deg);
+}

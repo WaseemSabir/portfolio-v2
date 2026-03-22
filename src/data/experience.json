@@ -1,0 +1,32 @@
+[
+  {
+    "id": "tajir",
+    "company": "Tajir",
+    "badge": "YC W20",
+    "subtitle": "B2B distribution platform serving 100k+ stores",
+    "role": "Senior Software Engineer",
+    "location": "Lahore, PK",
+    "period": "June 2022 — Present",
+    "highlights": [
+      "Architected and led a team building a full-stack platform using Python, Kotlin (Android/MVVM), and TypeScript (React) with Domain-Driven Design, serving 30K+ DAU and processing 10K+ orders daily",
+      "Drove 42% net revenue growth by designing seven-day delivery and automated order carryover",
+      "Reduced operational costs by 31% (4.5% → 3.1%) through delivery optimizations including zone-based routing, parking spot allocation, and in-sequence delivery",
+      "Engineered GPS tracking and route optimization, achieving 23% fuel savings and 8% higher delivery acceptance"
+    ],
+    "tech": ["Python", "Kotlin", "TypeScript", "React", "DDD", "Android"]
+  },
+  {
+    "id": "elevate",
+    "company": "Elevate Security",
+    "badge": "Acquired by Mimecast",
+    "subtitle": "Human risk management platform for enterprise",
+    "role": "Software Engineer",
+    "location": "Remote (US)",
+    "period": "Sept 2021 — May 2022",
+    "highlights": [
+      "Enhanced Reflex, a Django-based human risk management platform serving enterprise clients",
+      "Reduced API response times by 30% by designing caching layers and optimizing data pipelines"
+    ],
+    "tech": ["Django", "Python", "REST APIs", "Caching"]
+  }
+]
