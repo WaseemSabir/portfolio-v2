@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
+import profile from "@/data/profile.json";
 
 export const metadata: Metadata = {
-  title: "Waseem Sabir — Senior Software Engineer",
-  description:
-    "Senior Software Engineer building scalable systems. Currently at Tajir (YC W20), serving 100k+ stores.",
+  title: profile.meta.title,
+  description: profile.meta.description,
   openGraph: {
-    title: "Waseem Sabir — Senior Software Engineer",
-    description:
-      "Senior Software Engineer building scalable systems. Currently at Tajir (YC W20), serving 100k+ stores.",
+    title: profile.meta.title,
+    description: profile.meta.description,
     type: "website",
   },
 };

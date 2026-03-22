@@ -10,8 +10,10 @@ export default function ThemeToggle({ scrolled }: { scrolled: boolean }) {
   return (
     <button
       onClick={toggleTheme}
-      className={`brutal-btn flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-300 ${
-        scrolled ? "bg-bg border-dark" : "border-always-light/40 bg-always-light/10"
+      className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-300 ${
+        scrolled
+          ? "brutal-btn bg-bg border-dark"
+          : "border-[2px] border-always-light/30 bg-always-light/10 hover:bg-always-light/20"
       }`}
       aria-label={mounted ? `Switch to ${isDark ? "light" : "dark"} mode` : "Toggle theme"}
     >

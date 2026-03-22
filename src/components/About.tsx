@@ -1,6 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
+import profile from "@/data/profile.json";
+
+function renderBoldText(text: string) {
+  const parts = text.split(/\*\*(.+?)\*\*/g);
+  return parts.map((part, i) =>
+    i % 2 === 1 ? (
+      <strong key={i} className="font-600 text-dark">
+        {part}
+      </strong>
+    ) : (
+      part
+    )
+  );
+}
 
 export default function About() {
   return (
@@ -33,28 +47,14 @@ export default function About() {
           transition={{ duration: 0.6 }}
           className="max-w-3xl"
         >
-          <p className="text-lg leading-[1.8] text-text-muted lg:text-xl lg:leading-[1.8]">
-            I studied Computer Science at{" "}
-            <strong className="font-600 text-dark">LUMS</strong> and have been
-            shipping software since 2021 — backend services, native Android
-            apps, cloud infrastructure, and everything in between. I think about
-            systems end-to-end: from how the domain is modeled to how it runs in
-            production. My tools of choice are Python, TypeScript, Go, and
-            Kotlin, and what I care about most is getting the foundations right
-            — clean APIs, thoughtful abstractions, and code that&apos;s easy to
-            change.
-          </p>
-
-          <p className="mt-6 text-lg leading-[1.8] text-text-muted lg:text-xl lg:leading-[1.8]">
-            Beyond the day job, I contribute to open source — notably{" "}
-            <strong className="font-600 text-dark">PandasAI</strong> and{" "}
-            <strong className="font-600 text-dark">ng-select</strong> — and
-            have published security research at{" "}
-            <strong className="font-600 text-dark">ESORICS 2023</strong>. I
-            like working across boundaries, whether that&apos;s
-            backend-to-mobile, code-to-infrastructure, or
-            industry-to-academia.
-          </p>
+          {profile.about.map((paragraph, index) => (
+            <p
+              key={index}
+              className={`text-lg leading-[1.8] text-text-muted lg:text-xl lg:leading-[1.8]${index > 0 ? " mt-6" : ""}`}
+            >
+              {renderBoldText(paragraph)}
+            </p>
+          ))}
         </motion.div>
       </div>
     </section>

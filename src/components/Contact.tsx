@@ -2,20 +2,14 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-
-const LINKS = [
-  { label: "GitHub", href: "https://github.com/waseemsabir" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/waseemsabir01" },
-];
-
-const EMAIL = "waseemsabir99@gmail.com";
+import profile from "@/data/profile.json";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(EMAIL);
+      await navigator.clipboard.writeText(profile.email);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -113,13 +107,13 @@ export default function Contact() {
                   <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
-                  {EMAIL}
+                  {profile.email}
                 </>
               )}
             </button>
 
             <a
-              href="/Waseem_Sabir_Senior_Full_Stack_Software_Engineer.pdf"
+              href={profile.resumePath}
               target="_blank"
               rel="noopener noreferrer"
               className="brutal-btn rounded-xl bg-bg px-8 py-4 font-heading text-base font-700 text-dark"
@@ -135,7 +129,7 @@ export default function Contact() {
             transition={{ duration: 0.4, delay: 0.35 }}
             className="mt-10 flex items-center gap-8"
           >
-            {LINKS.map(({ label, href }) => (
+            {profile.links.map(({ label, href }) => (
               <a
                 key={label}
                 href={href}

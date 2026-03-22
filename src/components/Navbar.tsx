@@ -39,16 +39,16 @@ export default function Navbar() {
           : "bg-transparent border-transparent"
       }`}
     >
-      <nav className="mx-auto flex w-full max-w-5xl items-center justify-end px-6 py-6 lg:py-8">
+      <nav className="mx-auto flex w-full max-w-[1400px] items-center justify-end gap-4 px-8 py-3 lg:px-16 lg:py-4">
         {/* Desktop nav — right aligned, no logo */}
-        <ul className="hidden items-center gap-2 md:flex">
+        <ul className="hidden items-center gap-0.5 md:flex">
           {NAV_ITEMS.map(({ id, label }) => {
             const isActive = active === id;
             return (
               <li key={id}>
                 <button
                   onClick={() => handleClick(id)}
-                  className={`group relative px-5 py-2 font-heading text-[15px] font-600 transition-colors duration-300 ${
+                  className={`group relative px-3 py-1.5 font-heading text-[15px] font-600 transition-colors duration-300 ${
                     scrolled
                       ? "text-dark hover:text-dark"
                       : "text-always-light/70 hover:text-always-light"
