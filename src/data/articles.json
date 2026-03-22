@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ddd-scaling",
+    "title": "Domain-Driven Design in Practice: Lessons from Scaling a B2B Platform",
+    "description": "How we structured a codebase serving 30K+ daily users using bounded contexts, aggregates, and event-driven architecture.",
+    "tag": "Architecture",
+    "date": "2024",
+    "color": "mint",
+    "link": "/writing/ddd-scaling"
+  },
+  {
+    "id": "esorics-sok",
+    "title": "SoK: A Tale of Reduction, Security, and Correctness",
+    "description": "Published at ESORICS 2023. Co-authored with SRI International, Georgia Tech, Stony Brook & U. of Arizona — evaluating C/C++ software debloating tools.",
+    "tag": "Research",
+    "date": "2023",
+    "color": "lavender",
+    "link": "/writing/esorics-sok"
+  },
+  {
+    "id": "route-optimization",
+    "title": "Optimizing Delivery Routes at Scale: GPS Tracking & Zone-Based Routing",
+    "description": "Engineering GPS tracking and route optimization that achieved 23% fuel savings across a fleet serving 100K+ stores.",
+    "tag": "Engineering",
+    "date": "2024",
+    "color": "sunbeam",
+    "link": "/writing/route-optimization"
+  }
+]

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import MagneticButton from "./MagneticButton";
 
 export default function Hero() {
   const scrollToAbout = () => {
@@ -41,8 +42,8 @@ export default function Hero() {
         />
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1400px] px-6 py-32 lg:px-12">
-        <div className="max-w-4xl">
+      <div className="relative mx-auto max-w-5xl px-6 py-32">
+        <div className="max-w-3xl lg:max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -58,7 +59,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-            className="font-heading text-5xl leading-[1.05] font-800 text-bg sm:text-7xl lg:text-[5.5rem]"
+            className="font-heading text-5xl leading-[1.08] font-800 text-always-light sm:text-7xl lg:text-[6rem] xl:text-[7rem]"
           >
             Hi, I&apos;m{" "}
             <span className="relative inline-block">
@@ -73,14 +74,14 @@ export default function Hero() {
             <br />
             <span className="text-mint">& I build things</span>
             <br />
-            <span className="text-bg/70">that scale.</span>
+            <span className="text-always-light/70">that scale.</span>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-8 max-w-xl text-lg leading-relaxed text-bg/50 lg:text-xl"
+            className="mt-10 max-w-2xl text-lg leading-relaxed text-always-light/50 lg:text-xl"
           >
             Currently building distribution infrastructure at{" "}
             <span className="font-600 text-sunbeam">Tajir (YC W20)</span>
@@ -92,22 +93,23 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.7 }}
-            className="mt-10 flex flex-wrap items-center gap-4"
+            className="mt-12 flex flex-wrap items-center gap-5"
           >
-            <button
+            <MagneticButton
               onClick={scrollToAbout}
-              className="brutal-btn rounded-xl bg-mint px-8 py-4 font-heading text-base font-700 text-dark"
+              className="brutal-btn rounded-xl bg-mint px-10 py-5 font-heading text-base font-700 text-always-dark"
             >
               See my work ↓
-            </button>
-            <a
+            </MagneticButton>
+            <MagneticButton
+              as="a"
               href="/Waseem_Sabir_Senior_Full_Stack_Software_Engineer.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="brutal-btn rounded-xl bg-bg px-8 py-4 font-heading text-base font-700 text-dark"
+              className="brutal-btn rounded-xl bg-always-light px-10 py-5 font-heading text-base font-700 text-always-dark"
             >
               Resume ↗
-            </a>
+            </MagneticButton>
           </motion.div>
         </div>
       </div>
@@ -124,10 +126,10 @@ export default function Hero() {
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
           className="flex flex-col items-center gap-2"
         >
-          <span className="font-mono text-[10px] tracking-[0.15em] text-bg/30 uppercase">
+          <span className="font-mono text-[10px] tracking-[0.15em] text-always-light/30 uppercase">
             scroll
           </span>
-          <div className="h-8 w-px bg-gradient-to-b from-bg/30 to-transparent" />
+          <div className="h-8 w-px bg-gradient-to-b from-always-light/30 to-transparent" />
         </motion.div>
       </motion.div>
     </section>

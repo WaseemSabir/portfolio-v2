@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useActiveSection } from "@/hooks/useActiveSection";
+import ThemeToggle from "./ThemeToggle";
 
 const NAV_ITEMS = [
   { id: "about", label: "About" },
@@ -38,9 +39,9 @@ export default function Navbar() {
           : "bg-transparent border-transparent"
       }`}
     >
-      <nav className="mx-auto flex w-full max-w-[1400px] items-center justify-end px-6 py-5 lg:px-12">
+      <nav className="mx-auto flex w-full max-w-5xl items-center justify-end px-6 py-6 lg:py-8">
         {/* Desktop nav — right aligned, no logo */}
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-2 md:flex">
           {NAV_ITEMS.map(({ id, label }) => {
             const isActive = active === id;
             return (
@@ -50,7 +51,7 @@ export default function Navbar() {
                   className={`group relative px-5 py-2 font-heading text-[15px] font-600 transition-colors duration-300 ${
                     scrolled
                       ? "text-dark hover:text-dark"
-                      : "text-bg/70 hover:text-bg"
+                      : "text-always-light/70 hover:text-always-light"
                   }`}
                 >
                   <span className="inline-flex items-center">
@@ -90,6 +91,9 @@ export default function Navbar() {
           })}
         </ul>
 
+        <div className="flex items-center gap-3">
+          <ThemeToggle scrolled={scrolled} />
+
         {/* Mobile toggle */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
@@ -101,13 +105,13 @@ export default function Navbar() {
               mobileOpen ? { rotate: 45, y: 7.5 } : { rotate: 0, y: 0 }
             }
             className={`block h-[3px] w-7 rounded-full transition-colors duration-300 ${
-              scrolled || mobileOpen ? "bg-dark" : "bg-bg"
+              scrolled || mobileOpen ? "bg-dark" : "bg-always-light"
             }`}
           />
           <motion.span
             animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
             className={`block h-[3px] w-7 rounded-full transition-colors duration-300 ${
-              scrolled || mobileOpen ? "bg-dark" : "bg-bg"
+              scrolled || mobileOpen ? "bg-dark" : "bg-always-light"
             }`}
           />
           <motion.span
@@ -115,10 +119,11 @@ export default function Navbar() {
               mobileOpen ? { rotate: -45, y: -7.5 } : { rotate: 0, y: 0 }
             }
             className={`block h-[3px] w-7 rounded-full transition-colors duration-300 ${
-              scrolled || mobileOpen ? "bg-dark" : "bg-bg"
+              scrolled || mobileOpen ? "bg-dark" : "bg-always-light"
             }`}
           />
         </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
