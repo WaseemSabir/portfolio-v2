@@ -19,11 +19,13 @@ export default function Hero() {
     >
       {/* Decorative shapes */}
       <div className="pointer-events-none absolute inset-0">
+        {/* Mint blob — top-right edge, peeks out past desk scene */}
         <motion.div
           animate={{ y: [0, -15, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[12%] right-[8%] h-28 w-28 rounded-full bg-mint/30 blur-sm lg:h-40 lg:w-40"
+          className="absolute top-[10%] right-[3%] h-28 w-28 rounded-full bg-mint/30 blur-sm lg:h-40 lg:w-40"
         />
+        {/* Coral blob — bottom-left, frames text column */}
         <motion.div
           animate={{ y: [0, 12, 0] }}
           transition={{
@@ -34,11 +36,13 @@ export default function Hero() {
           }}
           className="absolute bottom-[18%] left-[5%] h-20 w-20 rounded-full bg-coral/25 blur-sm lg:h-32 lg:w-32"
         />
+        {/* Lavender square — upper-left edge, visible rotation */}
         <motion.div
           animate={{ rotate: [0, 360] }}
           transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          className="absolute top-[26%] left-[30%] h-14 w-14 border-[3px] border-lavender/40 lg:h-20 lg:w-20"
+          className="absolute top-[20%] left-[4%] h-14 w-14 border-[3px] border-lavender/40 lg:h-20 lg:w-20"
         />
+        {/* Sunbeam ring — right edge, mid-height */}
         <motion.div
           animate={{ y: [0, -8, 0], rotate: [0, 10, 0] }}
           transition={{
@@ -47,8 +51,9 @@ export default function Hero() {
             ease: "easeInOut",
             delay: 2,
           }}
-          className="absolute right-[22%] bottom-[28%] h-12 w-12 rounded-full border-[3px] border-sunbeam/40 lg:h-16 lg:w-16"
+          className="absolute right-[2%] top-[55%] h-12 w-12 rounded-full border-[3px] border-sunbeam/40 lg:h-16 lg:w-16"
         />
+        {/* Sunbeam diamond — center gap between columns */}
         <motion.div
           animate={{ y: [0, 10, 0] }}
           transition={{
@@ -57,7 +62,7 @@ export default function Hero() {
             ease: "easeInOut",
             delay: 3,
           }}
-          className="absolute top-[60%] right-[35%] h-6 w-6 rotate-45 bg-sunbeam/20 lg:h-8 lg:w-8"
+          className="absolute top-[55%] left-[48%] h-6 w-6 rotate-45 bg-sunbeam/20 lg:h-8 lg:w-8"
         />
       </div>
 

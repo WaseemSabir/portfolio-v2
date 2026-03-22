@@ -49,37 +49,16 @@ export default function DeskScene() {
   return (
     <div className="relative flex h-full w-full items-center justify-center select-none">
       <svg
-        viewBox="0 0 440 400"
+        viewBox="0 20 440 380"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-auto w-full max-w-[460px]"
+        className="h-auto w-full max-w-[520px]"
       >
         <defs>
-          {/* Gradient for natural light cone — bright near shade, fading toward desk */}
-          <linearGradient id="coneGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={WARM_LIGHT} stopOpacity="0.2" />
-            <stop offset="100%" stopColor={WARM_LIGHT} stopOpacity="0.03" />
-          </linearGradient>
-          {/* Subtle edge softening (not heavy blob blur) */}
-          <filter
-            id="softEdge"
-            x="-15%"
-            y="-15%"
-            width="130%"
-            height="130%"
-          >
-            <feGaussianBlur stdDeviation="6" />
-          </filter>
-          {/* Light pool on desk surface */}
-          <radialGradient id="deskPool" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={WARM_LIGHT} stopOpacity="0.2" />
-            <stop offset="55%" stopColor={WARM_LIGHT} stopOpacity="0.06" />
-            <stop offset="100%" stopColor={WARM_LIGHT} stopOpacity="0" />
-          </radialGradient>
-          {/* Tight glow around bulb */}
+          {/* Tight glow around bulb — the only light shape we need */}
           <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor={WARM_LIGHT} stopOpacity="0.5" />
-            <stop offset="50%" stopColor={WARM_LIGHT} stopOpacity="0.1" />
+            <stop offset="0%" stopColor={WARM_LIGHT} stopOpacity="0.6" />
+            <stop offset="40%" stopColor={WARM_LIGHT} stopOpacity="0.15" />
             <stop offset="100%" stopColor={WARM_LIGHT} stopOpacity="0" />
           </radialGradient>
         </defs>
@@ -127,45 +106,11 @@ export default function DeskScene() {
           )}
         </AnimatePresence>
 
-        {/* ── Light effects (behind desk items) ── */}
-
-        {/* Natural light cone — straight trapezoid from shade opening to desk surface */}
-        <motion.path
-          d="M 48 192 L 88 192 L 120 320 L 16 320 Z"
-          fill="url(#coneGrad)"
-          filter="url(#softEdge)"
-          animate={{
-            opacity: flickering ? flickerKeyframes : lampOn ? 1 : 0,
-          }}
-          transition={{
-            duration: flickering ? 0.85 : 0.4,
-            ease: flickering ? "easeInOut" : "easeOut",
-          }}
-          style={{ pointerEvents: "none" }}
-        />
-
-        {/* Light pool on desk surface where cone meets the desk */}
-        <motion.ellipse
-          cx="68"
-          cy="320"
-          rx="58"
-          ry="8"
-          fill="url(#deskPool)"
-          animate={{
-            opacity: flickering ? flickerKeyframes : lampOn ? 1 : 0,
-          }}
-          transition={{
-            duration: flickering ? 0.85 : 0.4,
-            ease: flickering ? "easeInOut" : "easeOut",
-          }}
-          style={{ pointerEvents: "none" }}
-        />
-
-        {/* Bulb halo — small, tight glow at the light source */}
+        {/* ── Light effect — just a tight glow at the bulb ── */}
         <motion.circle
           cx="68"
           cy="196"
-          r="16"
+          r="22"
           fill="url(#bulbGlow)"
           animate={{
             opacity: flickering ? flickerKeyframes : lampOn ? 1 : 0,
@@ -281,9 +226,11 @@ export default function DeskScene() {
               fontWeight="600"
               fontFamily="monospace"
               initial={{ opacity: 0 }}
-              animate={{ opacity: [0.3, 0.7, 0.3] }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 2.5, repeat: Infinity }}
+              animate={{
+                opacity: [0.3, 0.7, 0.3],
+                transition: { duration: 2.5, repeat: Infinity },
+              }}
+              exit={{ opacity: 0, transition: { duration: 0.3 } }}
             >
               zzz
             </motion.text>
