@@ -29,7 +29,7 @@ export default function Writing() {
   return (
     <section
       id="writing"
-      className="relative w-full overflow-hidden bg-section-writing px-8 py-24 lg:px-16 lg:py-32"
+      className="relative w-full overflow-hidden bg-section-writing px-8 py-20 lg:px-16 lg:py-28"
     >
       {/* Decorative */}
       <div className="pointer-events-none absolute -right-10 top-20 h-40 w-40 rounded-full border-[4px] border-dark/8 lg:h-64 lg:w-64" />
@@ -42,7 +42,7 @@ export default function Writing() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5 }}
-          className="mb-10 lg:mb-14"
+          className="mb-8 lg:mb-12"
         >
           <span className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-coral px-5 py-2 font-heading text-xs font-700 tracking-wider text-always-dark uppercase">
             Musings

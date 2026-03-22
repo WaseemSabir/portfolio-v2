@@ -9,7 +9,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="relative w-full overflow-hidden bg-section-experience px-8 py-24 lg:px-16 lg:py-32"
+      className="relative w-full overflow-hidden bg-section-experience px-8 py-20 lg:px-16 lg:py-28"
     >
       {/* Decorative */}
       <div className="pointer-events-none absolute -right-16 top-16 h-48 w-48 rounded-full border-[4px] border-dark/10 lg:h-72 lg:w-72" />
@@ -21,7 +21,7 @@ export default function Experience() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5 }}
-          className="mb-10 lg:mb-14"
+          className="mb-8 lg:mb-12"
         >
           <span className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider text-mint uppercase">
             Experience

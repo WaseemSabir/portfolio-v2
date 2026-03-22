@@ -20,7 +20,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative w-full bg-section-contact py-32 lg:py-44"
+      className="relative w-full bg-section-contact px-8 py-16 lg:px-16 lg:py-24"
     >
       {/* Decorative shapes */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -36,14 +36,14 @@ export default function Contact() {
         />
       </div>
 
-      <div className="relative mx-auto max-w-5xl px-6">
-        <div className="max-w-3xl">
+      <div className="relative mx-auto max-w-[1400px]">
+        <div className="max-w-4xl">
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.5 }}
-            className="mb-14"
+            className="mb-8 lg:mb-10"
           >
             <span className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider text-sunbeam uppercase">
               Get in Touch
@@ -78,10 +78,10 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.15 }}
-            className="mt-8 text-lg leading-relaxed text-dark/60 lg:text-xl"
+            className="mt-6 text-lg leading-relaxed text-dark/60 lg:text-xl"
           >
             Whether it&apos;s an interesting role, a side project, or just
-            a conversation about software architecture — I&apos;m always game.
+            a conversation about software architecture. I&apos;m always game.
           </motion.p>
 
           <motion.div
@@ -89,7 +89,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.25 }}
-            className="mt-10 flex flex-wrap items-center gap-5"
+            className="mt-8 flex flex-wrap items-center gap-5"
           >
             <button
               onClick={handleCopy}
@@ -122,25 +122,6 @@ export default function Contact() {
             </a>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: 0.35 }}
-            className="mt-10 flex items-center gap-8"
-          >
-            {profile.links.map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link-fancy font-heading text-lg font-600 text-dark"
-              >
-                {label}
-              </a>
-            ))}
-          </motion.div>
         </div>
       </div>
     </section>
