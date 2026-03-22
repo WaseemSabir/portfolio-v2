@@ -535,19 +535,6 @@ export default function DeskScene() {
           />
         </motion.g>
 
-        {/* ── Click hint text ── */}
-        <motion.text
-          x="42"
-          y="350"
-          textAnchor="middle"
-          fill="#7070a0"
-          fontSize="10"
-          fontFamily="monospace"
-          animate={{ opacity: [0, 0.6, 0] }}
-          transition={{ duration: 3, repeat: 2, delay: 2.5 }}
-        >
-          click the lamp!
-        </motion.text>
       </svg>
     </div>
   );
