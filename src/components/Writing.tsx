@@ -31,6 +31,10 @@ export default function Writing() {
       id="writing"
       className="relative w-full overflow-hidden bg-section-writing px-8 py-24 lg:px-16 lg:py-32"
     >
+      {/* Decorative */}
+      <div className="pointer-events-none absolute -right-10 top-20 h-40 w-40 rounded-full border-[4px] border-dark/8 lg:h-64 lg:w-64" />
+      <div className="pointer-events-none absolute -left-6 bottom-28 h-28 w-28 rotate-45 bg-dark/5 lg:h-44 lg:w-44" />
+
       <div className="mx-auto max-w-[1400px]">
         {/* Section tag */}
         <motion.div
