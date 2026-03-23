@@ -4,39 +4,75 @@
       "id": "safeherit",
       "title": "SafeHerit",
       "tagline": "Zero-knowledge encrypted digital vault",
-      "description": "Built a zero-knowledge encrypted digital vault for estate planning on Firebase, with client-side encryption and per-recipient access control — keys never leave the user's device. Includes Pulse Check, an automated liveness verification system triggering multi-step beneficiary disclosure upon confirmed inactivity.",
+      "description": "Built a zero-knowledge encrypted digital vault for estate planning on Firebase, with client-side encryption and per-recipient access control; keys never leave the user's device. Includes Pulse Check, an automated liveness verification system triggering multi-step beneficiary disclosure upon confirmed inactivity.",
       "tech": ["Angular", "TypeScript", "Node.js", "Serverless", "Firebase"],
       "color": "mint",
-      "link": "https://github.com/waseemsabir/SafeHerit"
+      "link": "https://safeherit.com"
     },
     {
       "id": "managemydojo",
       "title": "Manage My Dojo",
       "tagline": "SaaS for martial arts schools",
       "description": "A SaaS platform used by martial arts schools to manage billing, attendance, video courses, and shop sales. Full-stack build with Stripe integration for payments and Docker for deployment.",
-      "tech": ["React", "TypeScript", "Django REST", "Stripe", "PostgreSQL", "Docker"],
+      "tech": [
+        "React",
+        "TypeScript",
+        "Django REST",
+        "Stripe",
+        "PostgreSQL",
+        "Docker"
+      ],
       "color": "coral",
-      "link": "https://github.com/waseemsabir/ManageMyDojo"
+      "link": "https://app.managemydojo.com"
     },
     {
-      "id": "debloatbench",
-      "title": "DebloatBench",
-      "tagline": "Published at ESORICS 2023",
-      "description": "Co-authored research paper 'SoK: A Tale of Reduction, Security, and Correctness' with SRI International, Georgia Tech, Stony Brook & U. of Arizona. Built a benchmarking framework for evaluating C/C++ software debloating tools.",
-      "tech": ["C/C++", "Research", "Security", "Benchmarking"],
+      "id": "battery-helper",
+      "title": "BatteryPermissionHelper",
+      "tagline": "Android battery optimization library",
+      "description": "Created and maintained a library for whitelisting Android apps in battery optimization settings, this prevent the app from getting killed due to Battery Optimizations.",
+      "metric": "20K+ DLs",
+      "tech": ["Android", "Kotlin"],
       "color": "sky",
-      "link": "https://github.com/waseemsabir/DebloatBench"
+      "link": "https://github.com/waseemsabir/BatteryPermissionHelper"
     }
   ],
   "other": [
+    {
+      "id": "workire",
+      "title": "Workire",
+      "tagline": "Job portal with career tools",
+      "description": "Workire is platform that connect many job seekers to potential employees on daily basis. The site has 90+ performance, seo, accessibility and best practices. Along with jobs, it also has career dev tools, blog and AI powered resume builder.",
+      "metric": "90+ performance",
+      "tech": ["AngularJs", "Django", "Python", "AWS"],
+      "color": "sunbeam",
+      "link": "https://github.com/WaseemSabir/Project-workire"
+    },
+    {
+      "id": "writebook",
+      "title": "WriteBook",
+      "tagline": "Write and collaborate on books",
+      "description": "Application to Build and Manage Documents with Section & Sub Section Hierarchy.",
+      "tech": ["AngularJs", "Django", "Python", "GCP"],
+      "color": "mint",
+      "link": "https://github.com/WaseemSabir/Writebook"
+    },
+    {
+      "id": "linkedin-intros",
+      "title": "LinkedIn Intros",
+      "tagline": "Find common connections with LinkedIn users",
+      "description": "An linkedIn Data based platform that determines common close connections between you and a targeted linkedIn user, using an AI powered algorithm. The users can schedule the request and add connections to list to visit later.",
+      "tech": ["Selenium", "TypeScript", "Docker", "GCP"],
+      "color": "mint",
+      "link": "https://github.com/WaseemSabir/LinkedIn-Intros"
+    },
     {
       "id": "pandasai",
       "title": "PandasAI",
       "tagline": "Open-source AI data analysis",
       "description": "Added Gemini and Google LLM integrations to an open-source AI data analysis library.",
-      "metric": "23K+ ★",
+      "metric": "23K+ stars",
       "tech": ["Python", "LLM", "AI"],
-      "color": "sunbeam",
+      "color": "coral",
       "link": "https://github.com/sinaptik-ai/pandas-ai"
     },
     {
@@ -46,18 +82,17 @@
       "description": "Fixed keyboard navigation bugs in a popular Angular select component.",
       "metric": "400K+ npm",
       "tech": ["Angular", "TypeScript"],
-      "color": "mint",
+      "color": "sky",
       "link": "https://github.com/ng-select/ng-select"
     },
     {
-      "id": "battery-helper",
-      "title": "BatteryPermissionHelper",
-      "tagline": "Android battery optimization library",
-      "description": "Created and maintained a library for whitelisting Android apps in battery optimization settings.",
-      "metric": "20K+ DLs",
-      "tech": ["Android", "Kotlin"],
+      "id": "firestore_size",
+      "title": "Firestore Size",
+      "tagline": "Calculate Firestore document size",
+      "description": "Python library to calculate the approximate size of a firestore document. This can be used for firebase storage cost analysis, among other things.",
+      "tech": ["Python", "OpenSource"],
       "color": "coral",
-      "link": "https://github.com/waseemsabir/BatteryPermissionHelper"
+      "link": "https://github.com/WaseemSabir/firestore_size"
     },
     {
       "id": "hackathon",
