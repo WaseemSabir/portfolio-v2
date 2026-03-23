@@ -35,6 +35,7 @@ yarn-error.log*
 
 # testing
 coverage/
+test-results/
 
 # mac
 .DS_Store
@@ -42,9 +43,7 @@ coverage/
 Thumbs.db
 
 # vs code
-.vscode/*
-!.vscode/settings.json
-!.vscode/extensions.json
+.vscode/
 
 # claude code
 .claude/settings.local.json
