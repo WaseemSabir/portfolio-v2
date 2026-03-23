@@ -1,7 +1,20 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import articles from "@/data/articles.json";
+
+function useIsLg() {
+  const [isLg, setIsLg] = useState(false);
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 1024px)");
+    setIsLg(mql.matches);
+    const handler = (e: MediaQueryListEvent) => setIsLg(e.matches);
+    mql.addEventListener("change", handler);
+    return () => mql.removeEventListener("change", handler);
+  }, []);
+  return isLg;
+}
 
 const DOT_COLORS: Record<string, string> = {
   mint: "bg-mint",
@@ -26,6 +39,7 @@ const CARD_TRANSFORMS = [
 ];
 
 export default function Writing() {
+  const isLg = useIsLg();
   return (
     <section
       id="writing"
@@ -57,8 +71,10 @@ export default function Writing() {
               initial={{ opacity: 0, y: 50, rotate: 0 }}
               whileInView={{
                 opacity: 1,
-                y: CARD_TRANSFORMS[i % CARD_TRANSFORMS.length].y,
-                rotate: CARD_TRANSFORMS[i % CARD_TRANSFORMS.length].rotate,
+                y: isLg ? CARD_TRANSFORMS[i % CARD_TRANSFORMS.length].y : 0,
+                rotate: isLg
+                  ? CARD_TRANSFORMS[i % CARD_TRANSFORMS.length].rotate
+                  : 0,
               }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{
