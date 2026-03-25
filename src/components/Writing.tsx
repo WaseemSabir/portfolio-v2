@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import articles from "@/content/articles.json";
 import { DOT_COLORS, TAG_COLORS } from "@/lib/colors";
 
@@ -107,12 +108,12 @@ export default function Writing() {
                     <span className="font-mono text-sm font-500 text-text-light">
                       {article.date}
                     </span>
-                    <a
+                    <Link
                       href={article.link}
                       className="link-fancy font-heading text-sm font-700 text-dark"
                     >
                       Read post &rarr;
-                    </a>
+                    </Link>
                   </div>
                 </div>
               </motion.div>
@@ -128,12 +129,12 @@ export default function Writing() {
           transition={{ duration: 0.5, delay: 0.4 }}
           className="mt-12 flex justify-center lg:mt-14"
         >
-          <a
+          <Link
             href="/writing"
             className="brutal-btn inline-block rounded-xl bg-bg px-8 py-4 font-heading text-sm font-700 text-dark"
           >
             explore all posts...
-          </a>
+          </Link>
         </motion.div>
       </div>
     </section>
