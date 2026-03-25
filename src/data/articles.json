@@ -6,7 +6,7 @@
     "tag": "Architecture",
     "date": "2024",
     "color": "mint",
-    "link": "/writing/ddd-scaling"
+    "link": "/blog/ddd-scaling"
   },
   {
     "id": "esorics-sok",
@@ -15,7 +15,7 @@
     "tag": "Research",
     "date": "2023",
     "color": "lavender",
-    "link": "/writing/esorics-sok"
+    "link": "/blog/esorics-sok"
   },
   {
     "id": "route-optimization",
@@ -24,6 +24,6 @@
     "tag": "Engineering",
     "date": "2024",
     "color": "sunbeam",
-    "link": "/writing/route-optimization"
+    "link": "/blog/route-optimization"
   }
 ]

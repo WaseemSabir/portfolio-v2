@@ -8,14 +8,26 @@
     "start": "next start",
     "lint": "next lint"
   },
-  "keywords": ["portfolio", "nextjs", "react", "tailwindcss", "framer-motion", "typescript"],
+  "keywords": [
+    "portfolio",
+    "nextjs",
+    "react",
+    "tailwindcss",
+    "framer-motion",
+    "typescript"
+  ],
   "author": "Waseem Sabir",
   "license": "MIT",
   "dependencies": {
     "framer-motion": "^12.38.0",
+    "gray-matter": "^4.0.3",
     "next": "^16.2.1",
+    "next-mdx-remote": "^6.0.0",
     "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "react-dom": "^19.2.4",
+    "rehype-pretty-code": "^0.14.3",
+    "remark-gfm": "^4.0.1",
+    "shiki": "^4.0.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.2.2",

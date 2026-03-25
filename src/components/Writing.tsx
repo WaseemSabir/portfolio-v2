@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import articles from "@/data/articles.json";
+import { DOT_COLORS, TAG_COLORS } from "@/lib/colors";
 
 function useIsLg() {
   const [isLg, setIsLg] = useState(false);
@@ -15,22 +16,6 @@ function useIsLg() {
   }, []);
   return isLg;
 }
-
-const DOT_COLORS: Record<string, string> = {
-  mint: "bg-mint",
-  lavender: "bg-lavender",
-  sunbeam: "bg-sunbeam",
-  coral: "bg-coral",
-  sky: "bg-sky",
-};
-
-const TAG_COLORS: Record<string, string> = {
-  mint: "bg-mint/20 text-mint-deep",
-  lavender: "bg-lavender/20 text-lavender-deep",
-  sunbeam: "bg-sunbeam/30 text-sunbeam-deep",
-  coral: "bg-coral/20 text-coral-deep",
-  sky: "bg-sky/20 text-sky-deep",
-};
 
 const CARD_TRANSFORMS = [
   { rotate: -2, y: 0 },
@@ -124,8 +109,6 @@ export default function Writing() {
                     </span>
                     <a
                       href={article.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="link-fancy font-heading text-sm font-700 text-dark"
                     >
                       Read post &rarr;
@@ -146,9 +129,7 @@ export default function Writing() {
           className="mt-12 flex justify-center lg:mt-14"
         >
           <a
-            href="/writing"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/blog"
             className="brutal-btn inline-block rounded-xl bg-bg px-8 py-4 font-heading text-sm font-700 text-dark"
           >
             visit my blog...

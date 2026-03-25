@@ -175,3 +175,31 @@ body {
 .tag-tilt-alt {
   transform: rotate(2deg);
 }
+
+/* Prose styles for blog MDX content */
+.prose-brutal {
+  max-width: 720px;
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+.prose-brutal > :first-child {
+  margin-top: 0;
+}
+
+/* Code block syntax highlighting overrides */
+.prose-brutal pre code {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.prose-brutal pre code .line {
+  display: inline;
+}
+
+.prose-brutal pre code [data-highlighted-line] {
+  background-color: rgba(110, 231, 183, 0.1);
+  margin: 0 -20px;
+  padding: 0 20px;
+}
