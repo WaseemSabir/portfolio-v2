@@ -58,9 +58,9 @@ export const mdxComponents: MDXComponents = {
     />
   ),
   code: (props: ComponentPropsWithoutRef<"code">) => {
-    // Inline code (not inside a pre block — rehype-pretty-code handles that)
-    const isInline = !props.className?.includes("language-");
-    if (isInline) {
+    // rehype-pretty-code sets data-language on code blocks; inline code lacks it
+    const isBlock = (props as Record<string, unknown>)["data-language"] !== undefined;
+    if (!isBlock) {
       return (
         <code className="rounded-md bg-dark/5 px-1.5 py-0.5 font-mono text-[0.9em] font-400 text-dark dark:bg-dark/20">
           {props.children}

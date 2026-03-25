@@ -203,8 +203,8 @@ body {
   background-color: transparent !important;
 }
 
-/* Ensure plain text code blocks have visible text */
-.prose-brutal pre code[data-language="text"] span,
-.prose-brutal pre code[data-language="plaintext"] span {
-  color: var(--color-always-light) !important;
+/* Ensure plain text code blocks inherit the light text from <pre> */
+.prose-brutal pre code[data-language="text"],
+.prose-brutal pre code[data-language="plaintext"] {
+  color: inherit;
 }
