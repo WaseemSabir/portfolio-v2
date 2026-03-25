@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import articles from "@/data/articles.json";
+import articles from "@/content/articles.json";
 import { DOT_COLORS, TAG_COLORS } from "@/lib/colors";
 
 function useIsLg() {

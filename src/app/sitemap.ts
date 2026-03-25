@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/writing";
-import seo from "@/data/seo.json";
+import seo from "@/content/seo.json";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import profile from "@/data/profile.json";
-import seo from "@/data/seo.json";
+import profile from "@/content/profile.json";
+import seo from "@/content/seo.json";
 
 export const alt = profile.meta.title;
 export const size = { width: 1200, height: 630 };

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import MagneticButton from "./MagneticButton";
 import DeskScene from "./DeskScene";
-import profile from "@/data/profile.json";
+import profile from "@/content/profile.json";
 
 export default function Hero() {
   const scrollToExperience = () => {

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import seo from "@/data/seo.json";
+import seo from "@/content/seo.json";
 
 export default function robots(): MetadataRoute.Robots {
   return {

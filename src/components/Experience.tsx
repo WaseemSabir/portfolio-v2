@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import experiences from "@/data/experience.json";
+import experiences from "@/content/experience.json";
 
 const ACCENT_COLORS = ["bg-coral", "bg-lavender", "bg-sky", "bg-sunbeam"];
 

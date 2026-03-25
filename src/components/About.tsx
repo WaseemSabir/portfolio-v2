@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import profile from "@/data/profile.json";
+import profile from "@/content/profile.json";
 
 function renderBoldText(text: string) {
   const parts = text.split(/\*\*(.+?)\*\*/g);

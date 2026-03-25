@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import profile from "@/data/profile.json";
+import profile from "@/content/profile.json";
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);

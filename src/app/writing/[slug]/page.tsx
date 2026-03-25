@@ -4,7 +4,7 @@ import { getAllSlugs, getPostBySlug, getAdjacentPosts } from "@/lib/writing";
 import BlogHeader from "@/components/writing/BlogHeader";
 import MDXContent from "@/components/writing/MDXContent";
 import PostNavigation from "@/components/writing/PostNavigation";
-import seo from "@/data/seo.json";
+import seo from "@/content/seo.json";
 
 interface Props {
   params: Promise<{ slug: string }>;

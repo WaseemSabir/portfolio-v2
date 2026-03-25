@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import projectData from "@/data/projects.json";
+import projectData from "@/content/projects.json";
 import TiltCard from "./TiltCard";
 
 const COLOR_MAP: Record<string, string> = {

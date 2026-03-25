@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
-import profile from "@/data/profile.json";
-import seo from "@/data/seo.json";
+import profile from "@/content/profile.json";
+import seo from "@/content/seo.json";
 import Script from "next/script";
 
 export const metadata: Metadata = {
