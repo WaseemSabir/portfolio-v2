@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { DOT_COLORS, TAG_COLORS } from "@/lib/colors";
-import type { PostMeta } from "@/lib/blog";
+import type { PostMeta } from "@/lib/writing";
 
 export default function BlogPostCard({ post }: { post: PostMeta }) {
   return (
@@ -12,7 +12,7 @@ export default function BlogPostCard({ post }: { post: PostMeta }) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
     >
-      <Link href={`/blog/${post.slug}`} className="block">
+      <Link href={`/writing/${post.slug}`} className="block">
         <motion.article
           whileHover={{ y: -6, scale: 1.01 }}
           transition={{ type: "spring", stiffness: 300, damping: 20 }}

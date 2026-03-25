@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
-import { getPostBySlug, getAllSlugs } from "@/lib/blog";
+import { getPostBySlug, getAllSlugs } from "@/lib/writing";
 
-export const alt = "Blog post";
+export const alt = "Writing";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

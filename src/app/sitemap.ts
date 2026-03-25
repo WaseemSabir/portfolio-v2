@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts } from "@/lib/writing";
 import seo from "@/data/seo.json";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
 
   const blogEntries = posts.map((post) => ({
-    url: `${seo.siteUrl}/blog/${post.slug}`,
+    url: `${seo.siteUrl}/writing/${post.slug}`,
     lastModified: new Date(post.date),
     changeFrequency: "monthly" as const,
     priority: 0.6,
@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${seo.siteUrl}/blog`,
+      url: `${seo.siteUrl}/writing`,
       lastModified: posts[0] ? new Date(posts[0].date) : new Date(),
       changeFrequency: "weekly",
       priority: 0.8,

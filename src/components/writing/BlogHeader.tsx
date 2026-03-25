@@ -1,5 +1,5 @@
 import { COLOR_BAR, TAG_COLORS } from "@/lib/colors";
-import type { PostMeta } from "@/lib/blog";
+import type { PostMeta } from "@/lib/writing";
 
 export default function BlogHeader({ meta }: { meta: PostMeta }) {
   const formattedDate = new Date(meta.date).toLocaleDateString("en-US", {

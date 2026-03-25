@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { getAllPosts } from "@/lib/blog";
-import BlogPostCard from "@/components/blog/BlogPostCard";
+import { getAllPosts } from "@/lib/writing";
+import BlogPostCard from "@/components/writing/BlogPostCard";
 
 export const metadata: Metadata = {
-  title: "Blog — Waseem Sabir",
+  title: "Writing — Waseem Sabir",
   description:
     "Writing on software architecture, engineering, and security research.",
 };
@@ -16,7 +16,7 @@ export default function BlogPage() {
       {/* Header */}
       <div className="mb-12">
         <span className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-coral px-5 py-2 font-heading text-xs font-700 tracking-wider text-always-dark uppercase">
-          Blog
+          Writing
         </span>
         <h1 className="mt-6 font-heading text-4xl font-800 text-dark sm:text-5xl">
           All Posts

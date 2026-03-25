@@ -24,7 +24,7 @@ export default function BlogNavbar() {
 
         <div className="flex items-center gap-4">
           <Link
-            href="/blog"
+            href="/writing"
             className="group font-heading text-[15px] font-600 text-dark transition-colors duration-300"
           >
             <span className="inline-flex items-center">

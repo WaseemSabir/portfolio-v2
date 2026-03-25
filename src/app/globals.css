@@ -176,7 +176,7 @@ body {
   transform: rotate(2deg);
 }
 
-/* Prose styles for blog MDX content */
+/* Prose styles for writing MDX content */
 .prose-brutal {
   max-width: 720px;
   font-size: 18px;

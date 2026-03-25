@@ -44,7 +44,7 @@ export default function Writing() {
           className="mb-8 lg:mb-12"
         >
           <span className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-coral px-5 py-2 font-heading text-xs font-700 tracking-wider text-always-dark uppercase">
-            Musings
+            Writing
           </span>
         </motion.div>
 
@@ -129,10 +129,10 @@ export default function Writing() {
           className="mt-12 flex justify-center lg:mt-14"
         >
           <a
-            href="/blog"
+            href="/writing"
             className="brutal-btn inline-block rounded-xl bg-bg px-8 py-4 font-heading text-sm font-700 text-dark"
           >
-            visit my blog...
+            explore all posts...
           </a>
         </motion.div>
       </div>

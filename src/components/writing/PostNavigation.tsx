@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { PostMeta } from "@/lib/blog";
+import type { PostMeta } from "@/lib/writing";
 
 interface Props {
   prev: PostMeta | null;
@@ -13,7 +13,7 @@ export default function PostNavigation({ prev, next }: Props) {
     <nav className="mt-16 grid grid-cols-1 gap-4 border-t-[2.5px] border-dark/10 pt-8 sm:grid-cols-2">
       {prev ? (
         <Link
-          href={`/blog/${prev.slug}`}
+          href={`/writing/${prev.slug}`}
           className="group rounded-xl border-[2.5px] border-dark bg-bg p-5 shadow-brutal-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-brutal"
         >
           <span className="font-mono text-xs font-500 text-text-light uppercase">
@@ -28,7 +28,7 @@ export default function PostNavigation({ prev, next }: Props) {
       )}
       {next ? (
         <Link
-          href={`/blog/${next.slug}`}
+          href={`/writing/${next.slug}`}
           className="group rounded-xl border-[2.5px] border-dark bg-bg p-5 text-right shadow-brutal-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-brutal"
         >
           <span className="font-mono text-xs font-500 text-text-light uppercase">

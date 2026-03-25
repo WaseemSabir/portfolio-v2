@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getAllSlugs, getPostBySlug, getAdjacentPosts } from "@/lib/blog";
-import BlogHeader from "@/components/blog/BlogHeader";
-import MDXContent from "@/components/blog/MDXContent";
-import PostNavigation from "@/components/blog/PostNavigation";
+import { getAllSlugs, getPostBySlug, getAdjacentPosts } from "@/lib/writing";
+import BlogHeader from "@/components/writing/BlogHeader";
+import MDXContent from "@/components/writing/MDXContent";
+import PostNavigation from "@/components/writing/PostNavigation";
 import seo from "@/data/seo.json";
 
 interface Props {
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: post.meta.description,
       type: "article",
       publishedTime: post.meta.date,
-      url: `${seo.siteUrl}/blog/${slug}`,
+      url: `${seo.siteUrl}/writing/${slug}`,
     },
     twitter: {
       card: "summary_large_image",
@@ -55,7 +55,7 @@ export default async function BlogPostPage({ params }: Props) {
       name: "Waseem Sabir",
       url: seo.siteUrl,
     },
-    url: `${seo.siteUrl}/blog/${slug}`,
+    url: `${seo.siteUrl}/writing/${slug}`,
   };
 
   return (

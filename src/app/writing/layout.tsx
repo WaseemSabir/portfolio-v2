@@ -1,4 +1,4 @@
-import BlogNavbar from "@/components/blog/BlogNavbar";
+import BlogNavbar from "@/components/writing/BlogNavbar";
 import Footer from "@/components/Footer";
 
 export default function BlogLayout({
