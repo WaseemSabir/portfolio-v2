@@ -192,34 +192,19 @@ body {
 .prose-brutal pre code {
   font-size: 14px;
   line-height: 1.7;
-  background-color: transparent !important;
-}
-
-.prose-brutal pre [data-rehype-pretty-code-figure] code,
-.prose-brutal [data-rehype-pretty-code-figure] pre {
-  background-color: transparent !important;
 }
 
 .prose-brutal pre code .line {
   display: inline;
 }
 
-/* Reset rehype-pretty-code highlighted chars (looks like selection) */
-.prose-brutal pre code [data-highlighted-chars] {
+/* Reset rehype-pretty-code token backgrounds that look like text selection */
+.prose-brutal pre code span[style*="background-color"] {
   background-color: transparent !important;
-  border-radius: 0;
-  padding: 0;
 }
 
-.prose-brutal pre code [data-highlighted-line] {
-  background-color: rgba(110, 231, 183, 0.1);
-  margin: 0 -20px;
-  padding: 0 20px;
-}
-
-/* Reset any rehype-pretty-code backgrounds that conflict with our styling */
-.prose-brutal pre code > span,
-.prose-brutal code[data-theme],
-.prose-brutal pre[data-theme] {
-  background-color: transparent !important;
+/* Ensure plain text code blocks have visible text */
+.prose-brutal pre code[data-language="text"] span,
+.prose-brutal pre code[data-language="plaintext"] span {
+  color: var(--color-always-light) !important;
 }

@@ -22,6 +22,7 @@ export default function MDXContent({ source }: Props) {
                 {
                   theme: "github-dark",
                   keepBackground: false,
+                  defaultLang: "plaintext",
                 },
               ],
             ],

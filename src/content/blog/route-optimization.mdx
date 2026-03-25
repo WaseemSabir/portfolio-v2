@@ -19,7 +19,7 @@ We built a three-layer system:
 2. **Zone-based pre-clustering** — dividing service areas into delivery zones
 3. **Route optimization** — solving the Vehicle Routing Problem (VRP) within each zone
 
-```
+```text
 ┌─────────────┐     ┌──────────────┐     ┌─────────────────┐
 │  GPS Devices │────▶│  Ingestion   │────▶│   TimescaleDB   │
 │  (10s pings) │     │  (Go service)│     │  (time-series)  │
