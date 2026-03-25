@@ -80,8 +80,9 @@ export default function Contact() {
             transition={{ duration: 0.5, delay: 0.15 }}
             className="mt-6 text-lg leading-relaxed text-dark/60 lg:text-xl"
           >
-            Whether it&apos;s an interesting role, a side project, or just
-            a conversation about software architecture. I&apos;m always game.
+            I&apos;m always looking for the next hard problem to solve. If
+            you&apos;re building something ambitious or just want to nerd out
+            about systems design, I&apos;d love to hear from you.
           </motion.p>
 
           <motion.div
