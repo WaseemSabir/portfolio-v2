@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getPostBySlug, getAllSlugs } from "@/lib/writing";
+import profile from "@/content/profile.json";
+import seo from "@/content/seo.json";
 
 export const alt = "Writing";
 export const size = { width: 1200, height: 630 };
@@ -133,10 +135,10 @@ export default async function OGImage({
                 color: "#1a1a2e",
               }}
             >
-              W
+              {profile.name.first[0]}
             </div>
             <span style={{ fontSize: "22px", color: "#999999" }}>
-              waseemsabir.com
+              {seo.siteUrl.replace(/^https?:\/\//, "")}
             </span>
           </div>
           <span style={{ fontSize: "18px", color: "#999999" }}>

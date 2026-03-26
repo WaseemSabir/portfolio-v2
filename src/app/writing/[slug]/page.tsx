@@ -4,6 +4,7 @@ import { getAllSlugs, getPostBySlug, getAdjacentPosts } from "@/lib/writing";
 import BlogHeader from "@/components/writing/BlogHeader";
 import MDXContent from "@/components/writing/MDXContent";
 import PostNavigation from "@/components/writing/PostNavigation";
+import profile from "@/content/profile.json";
 import seo from "@/content/seo.json";
 
 interface Props {
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
 
   return {
-    title: `${post.meta.title} — Waseem Sabir`,
+    title: `${post.meta.title} — ${profile.name.full}`,
     description: post.meta.description,
     openGraph: {
       title: post.meta.title,
@@ -52,7 +53,7 @@ export default async function BlogPostPage({ params }: Props) {
     datePublished: post.meta.date,
     author: {
       "@type": "Person",
-      name: "Waseem Sabir",
+      name: profile.name.full,
       url: seo.siteUrl,
     },
     url: `${seo.siteUrl}/writing/${slug}`,

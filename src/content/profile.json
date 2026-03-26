@@ -6,9 +6,14 @@
   "title": "Senior Software Engineer",
   "resumePath": "/Waseem_Sabir_Senior_Full_Stack_Software_Engineer.pdf",
   "email": "waseemsabir99@gmail.com",
+  "image": {
+    "src": "/WaseemSabir.jpeg",
+    "alt": "Waseem Sabir"
+  },
   "links": [
     { "label": "GitHub", "href": "https://github.com/waseemsabir" },
-    { "label": "LinkedIn", "href": "https://linkedin.com/in/waseemsabir01" }
+    { "label": "LinkedIn", "href": "https://linkedin.com/in/waseemsabir01" },
+    { "label": "Twitter", "href": "https://x.com/WaseemSabir01" }
   ],
   "hero": {
     "tagline": ["& I build things", "that scale."],
@@ -16,8 +21,8 @@
     "blurbHighlight": "Tajir (YC W20)"
   },
   "about": [
-    "I studied Computer Science at **LUMS** and have been shipping software since 2021. Backend services, native Android apps, cloud infrastructure, and everything in between. I think about systems end-to-end: from how the domain is modeled to how it runs in production. My tools of choice are Python, TypeScript, Go, and Kotlin, and what I care about most is getting the foundations right. Clean APIs, thoughtful abstractions, and code that's easy to change.",
-    "Beyond the day job, I contribute to open source, notably **PandasAI** and **ng-select**, and have published security research at **ESORICS 2023**. I like working across boundaries, whether that's backend-to-mobile, code-to-infrastructure, or industry-to-academia."
+    "I am a software engineer focused on building systems that bridge the gap between complex backend logic and intuitive user experiences. Since graduating from **LUMS**, I've spent my time working with tools like Python, TypeScript, and Kotlin to build and scale resilient infrastructure.",
+    "I prefer straightforward, maintainable solutions and enjoy the challenge of making complex systems feel simple. Beyond my primary work, I contribute to open-source projects like **PandasAI** & **ng-select**, and have published research in **ESORICS 2023**. I'm at my best when working across boundaries—whether that's bridging mobile and backend or translating technical requirements into functional software."
   ],
   "meta": {
     "title": "Waseem Sabir — Senior Software Engineer",

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { getAllPosts } from "@/lib/writing";
 import BlogPostCard from "@/components/writing/BlogPostCard";
+import profile from "@/content/profile.json";
 
 export const metadata: Metadata = {
-  title: "Writing — Waseem Sabir",
+  title: `Writing — ${profile.name.full}`,
   description:
     "Writing on software architecture, engineering, and security research.",
 };
