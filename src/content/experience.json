@@ -13,7 +13,6 @@
         "highlights": [
           "Tech lead for a team of 4 engineers building Tajir's order-to-delivery platform (Python, React/TypeScript, Kotlin Android), serving 30K+ daily active retailers and processing 10K+ orders a day",
           "Took delivery from 6 to 7 days a week, rebuilding shift planning, vehicle assignment, and dispatch to support it; Sundays now carry 14% of weekly orders with no loss in weekday volume",
-          "Led the year-long program that cut delivery cost from 4.5% to 3.1% of GMV, spanning zone-based routing, parking-spot allocation, and a vehicle bin-packing rewrite recovering roughly 12% of fleet capacity",
           "Automated brand labeling across an 18K+ SKU catalog with an LLM pipeline, from prototype to production",
           "Rebuilt the retailer app in Flutter in 3 weeks using agentic coding workflows, shipping Tajir's first iOS app"
         ]
