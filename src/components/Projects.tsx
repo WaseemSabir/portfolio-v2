@@ -55,7 +55,7 @@ function ProjectCard({ project }: { project: (typeof allProjects)[number] }) {
       {/* Content */}
       <div className="flex flex-1 flex-col justify-between p-6">
         <div>
-          <h3 className="font-heading text-xl font-800 text-dark lg:text-2xl">
+          <h3 className="font-heading text-xl font-800 break-words [overflow-wrap:anywhere] text-dark lg:text-2xl">
             {project.title}
           </h3>
           {/* Metric sits on its own row in the same spot on every card.
@@ -160,8 +160,7 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Expandable other projects — 2x2 grid, width-matched to the
-            featured cards so the four items fill their rows evenly */}
+        {/* Expandable other projects — same 3-column grid as featured */}
         <AnimatePresence initial={false}>
           {expanded && (
             <motion.div
@@ -170,7 +169,7 @@ export default function Projects() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 12 }}
               transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-              className="mt-8 grid gap-8 sm:grid-cols-2 lg:mx-auto lg:mt-10 lg:max-w-[920px] lg:gap-10"
+              className="mt-8 grid gap-8 sm:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-10"
             >
               {projectData.other.map((project, i) => (
                 <motion.div

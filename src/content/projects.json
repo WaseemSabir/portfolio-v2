@@ -76,6 +76,43 @@
       "tech": ["Blockchain", "Web3"],
       "color": "sunbeam",
       "link": "https://github.com/waseemsabir"
+    },
+    {
+      "id": "workire",
+      "title": "Workire",
+      "tagline": "Job portal with career tools",
+      "description": "A job portal connecting seekers and employers, with career tools, a blog, and an AI resume builder.",
+      "metric": "90+ Lighthouse",
+      "tech": ["AngularJS", "Django", "Python", "AWS"],
+      "color": "sky",
+      "link": "https://github.com/WaseemSabir/Project-workire"
+    },
+    {
+      "id": "writebook",
+      "title": "WriteBook",
+      "tagline": "Write and collaborate on books",
+      "description": "An app for writing and managing documents with section and sub-section hierarchy.",
+      "tech": ["AngularJS", "Django", "Python", "GCP"],
+      "color": "lavender",
+      "link": "https://github.com/WaseemSabir/Writebook"
+    },
+    {
+      "id": "linkedin-intros",
+      "title": "LinkedIn Intros",
+      "tagline": "Find shared LinkedIn connections",
+      "description": "Finds close mutual connections between you and a target LinkedIn user, with scheduled runs and saved lists.",
+      "tech": ["Selenium", "TypeScript", "Docker", "GCP"],
+      "color": "mint",
+      "link": "https://github.com/WaseemSabir/LinkedIn-Intros"
+    },
+    {
+      "id": "firestore_size",
+      "title": "Firestore Size",
+      "tagline": "Calculate Firestore document size",
+      "description": "A Python library that estimates Firestore document size, useful for storage cost analysis.",
+      "tech": ["Python", "Open Source"],
+      "color": "coral",
+      "link": "https://github.com/WaseemSabir/firestore_size"
     }
   ]
 }
