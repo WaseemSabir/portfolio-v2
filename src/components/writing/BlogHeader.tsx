@@ -17,7 +17,7 @@ export default function BlogHeader({ meta }: { meta: PostMeta }) {
 
       {/* Tag */}
       <span
-        className={`inline-block rounded-full px-3 py-1 font-mono text-xs font-500 tracking-wider uppercase ${TAG_COLORS[meta.color] || "bg-mint/20 text-mint-deep"}`}
+        className={`inline-block rounded-full px-3 py-1 font-mono text-xs font-500 tracking-wider uppercase ${TAG_COLORS[meta.color] || TAG_COLORS.mint}`}
       >
         {meta.tag}
       </span>
@@ -28,7 +28,7 @@ export default function BlogHeader({ meta }: { meta: PostMeta }) {
       </h1>
 
       {/* Meta */}
-      <div className="mt-4 flex items-center gap-3 font-mono text-sm font-500 text-text-light">
+      <div className="mt-4 flex items-center gap-3 font-mono text-sm font-500 text-text-muted">
         <time dateTime={meta.date}>{formattedDate}</time>
         <span className="text-dark/20">/</span>
         <span>{meta.readingTime} min read</span>

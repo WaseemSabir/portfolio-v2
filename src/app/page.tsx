@@ -1,5 +1,3 @@
-"use client";
-
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -8,8 +6,11 @@ import Projects from "@/components/Projects";
 import Writing from "@/components/Writing";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { getAllPosts } from "@/lib/writing";
 
 export default function Home() {
+  const posts = getAllPosts();
+
   return (
     <>
       <Navbar />
@@ -18,7 +19,7 @@ export default function Home() {
         <About />
         <Experience />
         <Projects />
-        <Writing />
+        <Writing posts={posts} />
         <Contact />
       </main>
       <Footer />

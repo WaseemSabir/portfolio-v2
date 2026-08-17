@@ -8,7 +8,7 @@
   "email": "waseemsabir99@gmail.com",
   "image": {
     "src": "/WaseemSabir.jpeg",
-    "alt": "Waseem Sabir"
+    "alt": "Waseem Sabir, Senior Software Engineer"
   },
   "links": [
     { "label": "GitHub", "href": "https://github.com/waseemsabir" },
@@ -17,15 +17,15 @@
   ],
   "hero": {
     "tagline": ["& I build things", "that scale."],
-    "blurb": "Currently building distribution infrastructure at Tajir (YC W20), serving 100k+ stores across Pakistan. I obsess over clean architecture and products that genuinely solve problems.",
+    "blurb": "I'm the tech lead for a team of four at Tajir (YC W20), building the order-to-delivery platform behind 100K+ stores across Pakistan. Backend, web, or mobile — whatever the problem needs.",
     "blurbHighlight": "Tajir (YC W20)"
   },
   "about": [
-    "I am a software engineer focused on building systems that bridge the gap between complex backend logic and intuitive user experiences. Since graduating from **LUMS**, I've spent my time working with tools like Python, TypeScript, and Kotlin to build and scale resilient infrastructure.",
-    "I prefer straightforward, maintainable solutions and enjoy the challenge of making complex systems feel simple. Beyond my primary work, I contribute to open-source projects like **PandasAI** & **ng-select**, and have published research in **ESORICS 2023**. I'm at my best when working across boundaries—whether that's bridging mobile and backend or translating technical requirements into functional software."
+    "I'm a software engineer who likes owning problems end to end. At **Tajir (YC W20)** I lead a team of four on the order-to-delivery platform serving 100K+ stores — which in practice means Python services, React dashboards, and Android and Flutter apps, often in the same week. I studied CS at **LUMS**.",
+    "I care more about systems that hold up in production than clever code, and lately a lot of that has meant shipping real **LLM pipelines** rather than demos. Outside of work I contribute to open source — **PandasAI** and **ng-select** — and published research at **ESORICS 2023**."
   ],
   "meta": {
     "title": "Waseem Sabir — Senior Software Engineer",
-    "description": "Senior Software Engineer building scalable systems. Currently at Tajir (YC W20), serving 100k+ stores."
+    "description": "Senior Software Engineer working across backend, web, and mobile. Tech lead at Tajir (YC W20), the B2B distribution platform serving 100K+ stores."
   }
 }

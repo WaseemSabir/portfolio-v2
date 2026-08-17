@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { DOT_COLORS, TAG_COLORS } from "@/lib/colors";
+import { TAG_COLORS, TRAFFIC_LIGHTS } from "@/lib/colors";
 import type { PostMeta } from "@/lib/writing";
 
 export default function BlogPostCard({ post }: { post: PostMeta }) {
@@ -20,17 +20,11 @@ export default function BlogPostCard({ post }: { post: PostMeta }) {
         >
           {/* Browser bar */}
           <div className="flex items-center gap-2.5 border-b-[2px] border-dark/10 px-6 py-4">
+            {TRAFFIC_LIGHTS.map((dot) => (
+              <span key={dot} className={`h-3.5 w-3.5 rounded-full ${dot}`} />
+            ))}
             <span
-              className={`h-3.5 w-3.5 rounded-full ${DOT_COLORS[post.color] || "bg-mint"}`}
-            />
-            <span
-              className={`h-3.5 w-3.5 rounded-full ${DOT_COLORS[post.color] || "bg-mint"}`}
-            />
-            <span
-              className={`h-3.5 w-3.5 rounded-full ${DOT_COLORS[post.color] || "bg-mint"}`}
-            />
-            <span
-              className={`ml-auto rounded-full px-3 py-0.5 font-mono text-[10px] font-500 tracking-wider uppercase ${TAG_COLORS[post.color] || "bg-mint/20 text-mint-deep"}`}
+              className={`ml-auto rounded-full px-3 py-0.5 font-mono text-[10px] font-500 tracking-wider uppercase ${TAG_COLORS[post.color] || TAG_COLORS.mint}`}
             >
               {post.tag}
             </span>
@@ -47,8 +41,8 @@ export default function BlogPostCard({ post }: { post: PostMeta }) {
               </p>
             </div>
 
-            <div className="flex items-center justify-between pt-6">
-              <div className="flex items-center gap-3 font-mono text-sm font-500 text-text-light">
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-6">
+              <div className="flex items-center gap-3 font-mono text-sm font-500 text-text-muted">
                 <span>
                   {new Date(post.date).toLocaleDateString("en-US", {
                     year: "numeric",

@@ -39,7 +39,7 @@ export default function TiltCard({ children, className = "", tiltAmount = 6 }: T
         scale: isHovered ? 1.02 : 1,
       }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      style={{ perspective: 1000, transformStyle: "preserve-3d" }}
+      style={{ transformPerspective: 1000, transformStyle: "preserve-3d" }}
       className={className}
     >
       {children}

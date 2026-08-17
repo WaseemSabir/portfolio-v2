@@ -65,7 +65,7 @@ export default async function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <article className="mx-auto max-w-[720px] px-8 py-16 lg:py-24">
+      <article className="mx-auto max-w-[42rem] px-8 py-16 lg:py-24">
         <BlogHeader meta={post.meta} />
         <MDXContent source={post.content} />
         <PostNavigation prev={prev} next={next} />

@@ -397,8 +397,7 @@ export default function DeskScene() {
         {/* ── Desk Lamp (articulated, left side) ── */}
         <motion.g
           onClick={toggleLamp}
-          className="cursor-pointer outline-none"
-          style={{ outline: "none" }}
+          className="cursor-pointer"
           role="button"
           aria-label={lampOn ? "Turn lamp off" : "Turn lamp on"}
           tabIndex={0}

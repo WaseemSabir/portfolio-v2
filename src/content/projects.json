@@ -1,10 +1,20 @@
 {
   "featured": [
     {
+      "id": "talkio-now",
+      "title": "Talkio Now",
+      "tagline": "AI language lessons from short videos",
+      "description": "An AI iOS app turning short videos into interactive language lessons. React Native, Python backend.",
+      "metric": "4.8★ App Store",
+      "tech": ["React Native", "Python", "iOS", "LLM"],
+      "color": "lavender",
+      "link": "https://apps.apple.com/us/app/talkio-now/id6759683352"
+    },
+    {
       "id": "safeherit",
       "title": "SafeHerit",
-      "tagline": "Zero-knowledge encrypted digital vault",
-      "description": "Built a zero-knowledge encrypted digital vault for estate planning on Firebase, with client-side encryption and per-recipient access control; keys never leave the user's device. Includes Pulse Check, an automated liveness verification system triggering multi-step beneficiary disclosure upon confirmed inactivity.",
+      "tagline": "Zero-knowledge estate planning vault",
+      "description": "A zero-knowledge estate-planning vault with per-recipient access control. Keys never leave your device.",
       "tech": ["Angular", "TypeScript", "Node.js", "Serverless", "Firebase"],
       "color": "mint",
       "link": "https://safeherit.com"
@@ -13,7 +23,7 @@
       "id": "managemydojo",
       "title": "Manage My Dojo",
       "tagline": "SaaS for martial arts schools",
-      "description": "A SaaS platform used by martial arts schools to manage billing, attendance, video courses, and shop sales. Full-stack build with Stripe integration for payments and Docker for deployment.",
+      "description": "Runs Stripe billing, attendance, video courses, and point-of-sale in one platform.",
       "tech": [
         "React",
         "TypeScript",
@@ -24,52 +34,14 @@
       ],
       "color": "coral",
       "link": "https://app.managemydojo.com"
-    },
-    {
-      "id": "battery-helper",
-      "title": "BatteryPermissionHelper",
-      "tagline": "Android battery optimization library",
-      "description": "Created and maintained a library for whitelisting Android apps in battery optimization settings, this prevent the app from getting killed due to Battery Optimizations.",
-      "metric": "20K+ DLs",
-      "tech": ["Android", "Kotlin"],
-      "color": "sky",
-      "link": "https://github.com/waseemsabir/BatteryPermissionHelper"
     }
   ],
   "other": [
     {
-      "id": "workire",
-      "title": "Workire",
-      "tagline": "Job portal with career tools",
-      "description": "Workire is platform that connect many job seekers to potential employees on daily basis. The site has 90+ performance, seo, accessibility and best practices. Along with jobs, it also has career dev tools, blog and AI powered resume builder.",
-      "metric": "90+ performance",
-      "tech": ["AngularJs", "Django", "Python", "AWS"],
-      "color": "sunbeam",
-      "link": "https://github.com/WaseemSabir/Project-workire"
-    },
-    {
-      "id": "writebook",
-      "title": "WriteBook",
-      "tagline": "Write and collaborate on books",
-      "description": "Application to Build and Manage Documents with Section & Sub Section Hierarchy.",
-      "tech": ["AngularJs", "Django", "Python", "GCP"],
-      "color": "mint",
-      "link": "https://github.com/WaseemSabir/Writebook"
-    },
-    {
-      "id": "linkedin-intros",
-      "title": "LinkedIn Intros",
-      "tagline": "Find common connections with LinkedIn users",
-      "description": "An linkedIn Data based platform that determines common close connections between you and a targeted linkedIn user, using an AI powered algorithm. The users can schedule the request and add connections to list to visit later.",
-      "tech": ["Selenium", "TypeScript", "Docker", "GCP"],
-      "color": "mint",
-      "link": "https://github.com/WaseemSabir/LinkedIn-Intros"
-    },
-    {
       "id": "pandasai",
       "title": "PandasAI",
       "tagline": "Open-source AI data analysis",
-      "description": "Added Gemini and Google LLM integrations to an open-source AI data analysis library.",
+      "description": "Added Google Gemini and PaLM LLM integrations to an open-source AI data-analysis library.",
       "metric": "23K+ stars",
       "tech": ["Python", "LLM", "AI"],
       "color": "coral",
@@ -79,29 +51,30 @@
       "id": "ng-select",
       "title": "ng-select",
       "tagline": "Popular Angular select component",
-      "description": "Fixed keyboard navigation bugs in a popular Angular select component.",
+      "description": "Fixed keyboard navigation bugs in a widely used Angular select component.",
       "metric": "400K+ npm",
       "tech": ["Angular", "TypeScript"],
       "color": "sky",
       "link": "https://github.com/ng-select/ng-select"
     },
     {
-      "id": "firestore_size",
-      "title": "Firestore Size",
-      "tagline": "Calculate Firestore document size",
-      "description": "Python library to calculate the approximate size of a firestore document. This can be used for firebase storage cost analysis, among other things.",
-      "tech": ["Python", "OpenSource"],
-      "color": "coral",
-      "link": "https://github.com/WaseemSabir/firestore_size"
+      "id": "battery-helper",
+      "title": "BatteryPermissionHelper",
+      "tagline": "Android battery optimization library",
+      "description": "Created and maintain a Kotlin library that stops Android apps being killed by OEM battery managers.",
+      "metric": "20K+ downloads",
+      "tech": ["Android", "Kotlin"],
+      "color": "mint",
+      "link": "https://github.com/waseemsabir/BatteryPermissionHelper"
     },
     {
       "id": "hackathon",
       "title": "Blockchain Marketplace",
       "tagline": "IEEE & Stacks Hackathon winner",
-      "description": "Won IEEE & Stacks Hackathon (2021) — 1st out of 75 teams. Implemented marketplace on custom blockchain.",
-      "metric": "1st Place",
+      "description": "Won the 2021 IEEE & Stacks Hackathon by building a marketplace on a custom blockchain.",
+      "metric": "1st of 75",
       "tech": ["Blockchain", "Web3"],
-      "color": "sky",
+      "color": "sunbeam",
       "link": "https://github.com/waseemsabir"
     }
   ]

@@ -19,12 +19,30 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const handler = () =>
-      setScrolled(window.scrollY > window.innerHeight * 0.85);
+    // Swap to the solid state exactly when the dark hero clears the header
+    // (header height ≈ 64px), not before — otherwise the light navbar sits on
+    // top of the still-visible hero.
+    const handler = () => {
+      const hero = document.getElementById("hero");
+      setScrolled(
+        hero
+          ? hero.getBoundingClientRect().bottom <= 64
+          : window.scrollY > window.innerHeight - 64
+      );
+    };
     window.addEventListener("scroll", handler, { passive: true });
+    window.addEventListener("resize", handler, { passive: true });
     handler();
-    return () => window.removeEventListener("scroll", handler);
+    return () => {
+      window.removeEventListener("scroll", handler);
+      window.removeEventListener("resize", handler);
+    };
   }, []);
+
+  // The header paints its solid (light) state once past the hero, and also
+  // whenever the mobile menu is open — otherwise the dark close icon would be
+  // invisible against the transparent header over the dark hero.
+  const solid = scrolled || mobileOpen;
 
   const handleClick = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -34,8 +52,8 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b-[2.5px] ${
-        scrolled
-          ? "bg-bg/95 backdrop-blur-md border-dark"
+        solid
+          ? "bg-bg backdrop-blur-md border-dark"
           : "bg-transparent border-transparent"
       }`}
     >
@@ -49,7 +67,7 @@ export default function Navbar() {
                 <button
                   onClick={() => handleClick(id)}
                   className={`group relative px-3 py-1.5 font-heading text-[15px] font-600 transition-colors duration-300 ${
-                    scrolled
+                    solid
                       ? "text-dark hover:text-dark"
                       : "text-always-light/70 hover:text-always-light"
                   }`}
@@ -57,7 +75,7 @@ export default function Navbar() {
                   <span className="inline-flex items-center">
                     <span
                       className={`inline-block -translate-x-2 font-mono text-sm font-500 opacity-0 transition-all duration-250 ease-out group-hover:translate-x-0 group-hover:opacity-100 ${
-                        scrolled ? "text-coral" : "text-mint"
+                        solid ? "text-coral" : "text-mint"
                       }`}
                     >
                       [
@@ -65,7 +83,7 @@ export default function Navbar() {
                     <span className="px-0.5">{label}</span>
                     <span
                       className={`inline-block translate-x-2 font-mono text-sm font-500 opacity-0 transition-all duration-250 ease-out group-hover:translate-x-0 group-hover:opacity-100 ${
-                        scrolled ? "text-coral" : "text-mint"
+                        solid ? "text-coral" : "text-mint"
                       }`}
                     >
                       ]
@@ -76,7 +94,7 @@ export default function Navbar() {
                     <motion.span
                       layoutId="nav-active"
                       className={`absolute bottom-0 left-3 right-3 h-[3px] rounded-full ${
-                        scrolled ? "bg-coral" : "bg-mint"
+                        solid ? "bg-coral" : "bg-mint"
                       }`}
                       transition={{
                         type: "spring",
@@ -92,37 +110,42 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          <ThemeToggle scrolled={scrolled} />
+          <ThemeToggle scrolled={solid} />
 
-        {/* Mobile toggle */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="flex flex-col gap-1.5 md:hidden"
-          aria-label="Toggle menu"
-        >
-          <motion.span
-            animate={
-              mobileOpen ? { rotate: 45, y: 7.5 } : { rotate: 0, y: 0 }
-            }
-            className={`block h-[3px] w-7 rounded-full transition-colors duration-300 ${
-              scrolled || mobileOpen ? "bg-dark" : "bg-always-light"
+          {/* Mobile toggle */}
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className={`flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-lg transition-all duration-300 md:hidden ${
+              solid
+                ? "brutal-btn bg-bg border-dark"
+                : "border-[2px] border-always-light/30 bg-always-light/10 hover:bg-always-light/20"
             }`}
-          />
-          <motion.span
-            animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
-            className={`block h-[3px] w-7 rounded-full transition-colors duration-300 ${
-              scrolled || mobileOpen ? "bg-dark" : "bg-always-light"
-            }`}
-          />
-          <motion.span
-            animate={
-              mobileOpen ? { rotate: -45, y: -7.5 } : { rotate: 0, y: 0 }
-            }
-            className={`block h-[3px] w-7 rounded-full transition-colors duration-300 ${
-              scrolled || mobileOpen ? "bg-dark" : "bg-always-light"
-            }`}
-          />
-        </button>
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+          >
+            <motion.span
+              animate={
+                mobileOpen ? { rotate: 45, y: 7.5 } : { rotate: 0, y: 0 }
+              }
+              className={`block h-[3px] w-6 rounded-full transition-colors duration-300 ${
+                solid ? "bg-dark" : "bg-always-light"
+              }`}
+            />
+            <motion.span
+              animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
+              className={`block h-[3px] w-6 rounded-full transition-colors duration-300 ${
+                solid ? "bg-dark" : "bg-always-light"
+              }`}
+            />
+            <motion.span
+              animate={
+                mobileOpen ? { rotate: -45, y: -7.5 } : { rotate: 0, y: 0 }
+              }
+              className={`block h-[3px] w-6 rounded-full transition-colors duration-300 ${
+                solid ? "bg-dark" : "bg-always-light"
+              }`}
+            />
+          </button>
         </div>
       </nav>
 

@@ -33,37 +33,39 @@ function ArrowIcon({ className = "" }: { className?: string }) {
 
 const allProjects = [...projectData.featured, ...projectData.other];
 
-function ProjectCard({
-  project,
-  i,
-}: {
-  project: (typeof allProjects)[number];
-  i: number;
-}) {
+function ProjectCard({ project }: { project: (typeof allProjects)[number] }) {
+  const metric =
+    "metric" in project && typeof project.metric === "string"
+      ? project.metric
+      : null;
+
   const inner = (
     <TiltCard className="brutal-card group flex h-full flex-col rounded-2xl bg-bg">
-      {/* Color bar */}
+      {/* Color bar — fixed min-height so titles align across a row
+          even when the tagline wraps to a second line */}
       <div
-        className={`flex items-center justify-between rounded-t-[calc(1rem-1px)] px-6 py-4 ${COLOR_MAP[project.color] || "bg-mint"}`}
+        className={`flex min-h-[4rem] items-center justify-between rounded-t-[calc(1rem-2.5px)] px-6 py-4 ${COLOR_MAP[project.color] || "bg-mint"}`}
       >
         <span className="font-mono text-xs font-500 tracking-wider text-always-dark uppercase">
           {"tagline" in project ? project.tagline : ""}
         </span>
-        <ArrowIcon className="text-always-dark/40 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-always-dark" />
+        <ArrowIcon className="shrink-0 text-always-dark/40 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-always-dark" />
       </div>
 
       {/* Content */}
       <div className="flex flex-1 flex-col justify-between p-6">
         <div>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <h3 className="font-heading text-xl font-800 text-dark lg:text-2xl">
-              {project.title}
-            </h3>
-            {"metric" in project && typeof project.metric === "string" && (
-              <span className="tag-tilt-alt rounded-md border-2 border-always-dark bg-sunbeam px-2.5 py-0.5 font-mono text-[11px] font-500 text-always-dark">
-                {project.metric}
-              </span>
-            )}
+          <h3 className="font-heading text-xl font-800 text-dark lg:text-2xl">
+            {project.title}
+          </h3>
+          {/* Metric sits on its own row in the same spot on every card.
+              Rendered invisibly when absent so descriptions stay aligned. */}
+          <div className="mt-2 flex">
+            <span
+              className={`rounded-md border-2 border-always-dark bg-sunbeam px-2.5 py-0.5 font-mono text-[11px] font-500 text-always-dark ${metric ? "" : "invisible"}`}
+            >
+              {metric ?? "—"}
+            </span>
           </div>
           <p className="mt-3 line-clamp-3 text-[14px] leading-relaxed text-text-muted">
             {project.description}
@@ -88,7 +90,13 @@ function ProjectCard({
 
   if (link) {
     return (
-      <a href={link} target="_blank" rel="noopener noreferrer" className="block h-full">
+      <a
+        href={link}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={project.title}
+        className="block h-full"
+      >
         {inner}
       </a>
     );
@@ -100,8 +108,6 @@ function ProjectCard({
 export default function Projects() {
   const [expanded, setExpanded] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-
-  const visibleProjects = expanded ? allProjects : projectData.featured;
 
   const handleCollapse = () => {
     setExpanded(false);
@@ -130,14 +136,13 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
           className="mb-8 lg:mb-12"
         >
-          <span className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider text-lavender uppercase">
+          <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider text-lavender uppercase">
             Projects
-          </span>
+          </h2>
         </motion.div>
 
-        {/* Project grid */}
+        {/* Featured project grid */}
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-10">
-          {/* Always-visible featured projects */}
           {projectData.featured.map((project, i) => (
             <motion.div
               key={project.id}
@@ -150,33 +155,40 @@ export default function Projects() {
                 ease: [0.25, 0.1, 0.25, 1],
               }}
             >
-              <ProjectCard project={project} i={i} />
+              <ProjectCard project={project} />
             </motion.div>
           ))}
+        </div>
 
-          {/* Expandable other projects */}
-          <AnimatePresence>
-            {expanded &&
-              projectData.other.map((project, i) => (
+        {/* Expandable other projects — 2x2 grid, width-matched to the
+            featured cards so the four items fill their rows evenly */}
+        <AnimatePresence initial={false}>
+          {expanded && (
+            <motion.div
+              key="other-projects"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 12 }}
+              transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
+              className="mt-8 grid gap-8 sm:grid-cols-2 lg:mx-auto lg:mt-10 lg:max-w-[920px] lg:gap-10"
+            >
+              {projectData.other.map((project, i) => (
                 <motion.div
                   key={project.id}
-                  initial={{ opacity: 0, y: 40, scale: 0.95 }}
+                  initial={{ opacity: 0, y: 30, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 20, scale: 0.95 }}
                   transition={{
-                    delay: 0.1 * i,
-                    duration: 0.5,
+                    delay: 0.08 * i,
+                    duration: 0.45,
                     ease: [0.25, 0.1, 0.25, 1],
                   }}
                 >
-                  <ProjectCard
-                    project={project}
-                    i={projectData.featured.length + i}
-                  />
+                  <ProjectCard project={project} />
                 </motion.div>
               ))}
-          </AnimatePresence>
-        </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Toggle button */}
         <motion.div
@@ -190,7 +202,7 @@ export default function Projects() {
             onClick={expanded ? handleCollapse : () => setExpanded(true)}
             className="brutal-btn rounded-xl bg-bg px-8 py-4 font-heading text-sm font-700 text-dark"
           >
-            {expanded ? "show less..." : "more projects..."}
+            {expanded ? "Show less" : "More projects"}
           </button>
         </motion.div>
       </div>

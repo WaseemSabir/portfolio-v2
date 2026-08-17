@@ -1,9 +1,33 @@
 import type { Metadata } from "next";
+import { DM_Sans, JetBrains_Mono, Syne } from "next/font/google";
 import "./globals.css";
 import ThemeProvider from "@/components/ThemeProvider";
 import profile from "@/content/profile.json";
 import seo from "@/content/seo.json";
 import Script from "next/script";
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  display: "swap",
+  variable: "--font-syne",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-dm-sans",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-jetbrains-mono",
+});
+
+const fontVariables = `${syne.variable} ${dmSans.variable} ${jetBrainsMono.variable}`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(seo.siteUrl),
@@ -60,9 +84,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
       <head>
         <meta name="theme-color" content={seo.themeColor} />
+        {/* framer-motion server-renders `opacity:0` on entrance-animated
+            elements. Without JS those styles are never cleared, so the page
+            would appear blank to no-JS visitors and some crawlers. */}
+        <noscript>
+          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
         <script
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='dark')document.documentElement.classList.add('dark')}catch(e){}})()`,

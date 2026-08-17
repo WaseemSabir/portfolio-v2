@@ -23,9 +23,9 @@ export default function Experience() {
           transition={{ duration: 0.5 }}
           className="mb-8 lg:mb-12"
         >
-          <span className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider text-mint uppercase">
+          <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider text-mint uppercase">
             Experience
-          </span>
+          </h2>
         </motion.div>
 
         <div className="space-y-6">
@@ -41,7 +41,6 @@ export default function Experience() {
                 ease: [0.25, 0.1, 0.25, 1],
               }}
               whileHover={{ y: -6, scale: 1.01 }}
-              whileTap={{ scale: 0.995 }}
               style={{ cursor: "default" }}
             >
               <div className="group relative overflow-hidden rounded-2xl border-[2.5px] border-dark bg-bg shadow-brutal transition-shadow duration-300 hover:shadow-brutal-hover">
@@ -51,44 +50,66 @@ export default function Experience() {
                 />
 
                 <div className="p-6 pl-8 lg:p-8 lg:pl-10">
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-3">
-                        <h3 className="font-heading text-2xl font-800 text-dark lg:text-3xl">
-                          {exp.company}
-                        </h3>
-                        {exp.badge && (
-                          <span className="tag-tilt-alt rounded-md border-2 border-always-dark bg-sunbeam px-3 py-1 font-mono text-xs font-500 text-always-dark">
-                            {exp.badge}
+                  <div>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <h3 className="font-heading text-2xl font-800 text-dark lg:text-3xl">
+                        {exp.company}
+                      </h3>
+                      {exp.badge && (
+                        <span className="rounded-md border-2 border-always-dark bg-sunbeam px-3 py-1 font-mono text-xs font-500 text-always-dark">
+                          {exp.badge}
+                        </span>
+                      )}
+                    </div>
+                    {(exp.descriptor || exp.location) && (
+                      <p className="mt-1.5 max-w-[70ch] text-sm text-text-muted lg:text-[15px]">
+                        {exp.descriptor}
+                        {exp.descriptor && exp.location && (
+                          <span aria-hidden="true" className="mx-2 text-dark/25">
+                            /
                           </span>
                         )}
-                      </div>
-                      <p className="mt-1.5 font-heading text-base font-600 text-dark/70 lg:text-lg">
-                        {exp.role}
-                      </p>
-                    </div>
-                    <div className="flex flex-col items-start gap-1.5 sm:items-end sm:text-right">
-                      <span className="rounded-md bg-dark/5 px-3 py-1 font-mono text-sm font-500 text-dark">
-                        {exp.period}
-                      </span>
-                      <span className="text-sm text-text-muted">
                         {exp.location}
-                      </span>
-                    </div>
+                      </p>
+                    )}
                   </div>
 
-                  <ul className="mt-5 space-y-3">
-                    {exp.highlights.map((highlight) => (
-                      <li key={highlight} className="flex items-start gap-3">
-                        <span className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-coral transition-transform duration-300 group-hover:scale-125" />
-                        <span className="text-[15px] leading-relaxed text-dark/80">
-                          {highlight}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+                  {/* Role progression within the company */}
+                  <div className="mt-6 space-y-6">
+                    {exp.roles.map((role, r) => (
+                      <div
+                        key={role.id}
+                        className={
+                          r > 0 ? "border-t-2 border-dark/8 pt-6" : undefined
+                        }
+                      >
+                        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                          <h4 className="font-heading text-base font-600 text-dark/70 lg:text-lg">
+                            {role.title}
+                          </h4>
+                          <span className="w-fit rounded-md bg-dark/5 px-3 py-1 font-mono text-sm font-500 text-dark">
+                            {role.period}
+                          </span>
+                        </div>
 
-                  <div className="mt-5 flex flex-wrap gap-2">
+                        <ul className="mt-4 max-w-[70ch] space-y-3">
+                          {role.highlights.map((highlight) => (
+                            <li
+                              key={highlight}
+                              className="flex items-start gap-3"
+                            >
+                              <span className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-coral transition-transform duration-300 group-hover:scale-125" />
+                              <span className="text-[15px] leading-relaxed text-dark/80">
+                                {highlight}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap gap-2">
                     {exp.tech.map((t) => (
                       <span
                         key={t}

@@ -21,7 +21,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative w-full overflow-hidden bg-section-about px-8 py-16 lg:px-16 lg:py-24"
+      className="relative w-full overflow-hidden bg-section-about px-8 py-20 lg:px-16 lg:py-28"
     >
       {/* Decorative background shapes */}
       <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-mint/10 lg:h-96 lg:w-96" />
@@ -34,11 +34,11 @@ export default function About() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.5 }}
-          className="mb-6 lg:mb-10"
+          className="mb-8 lg:mb-12"
         >
-          <span className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-sunbeam px-5 py-2 font-heading text-xs font-700 tracking-wider text-always-dark uppercase">
+          <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider text-sunbeam uppercase">
             About Me
-          </span>
+          </h2>
         </motion.div>
 
         <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:gap-16">
@@ -81,16 +81,14 @@ export default function About() {
                     sizes="320px"
                     priority={false}
                   />
-                  {/* Warm duotone overlay — fades out on hover */}
-                  <div className="pointer-events-none absolute inset-0 bg-sunbeam/40 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0" />
-                  {/* Mild desaturation that reveals full color on hover */}
-                  <div className="pointer-events-none absolute inset-0 backdrop-saturate-50 transition-[backdrop-filter] duration-500 group-hover:backdrop-saturate-100" />
+                  {/* Subtle warm tint — clears entirely on hover */}
+                  <div className="pointer-events-none absolute inset-0 bg-sunbeam/12 mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0" />
                 </div>
               </div>
 
-              {/* Fun corner label */}
+              {/* Corner location label */}
               <div className="absolute -bottom-3 -right-3 rounded-md border-2 border-always-dark bg-coral px-3 py-1 font-mono text-[11px] font-500 text-always-dark shadow-[var(--shadow-brutal-sm)]">
-                that&apos;s me :)
+                Lahore, PK
               </div>
             </div>
           </motion.div>
