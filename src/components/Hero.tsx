@@ -76,7 +76,7 @@ export default function Hero() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="mb-5"
             >
-              <span className="tag-tilt inline-block rounded-lg border-2 border-mint bg-mint/10 px-5 py-2 font-heading text-xs font-700 tracking-wider text-mint uppercase">
+              <span className="tag-tilt inline-block rounded-lg border-2 border-mint bg-mint/10 px-5 py-2 font-heading text-xs tracking-wider text-mint uppercase">
                 {profile.title}
               </span>
             </motion.div>
@@ -89,7 +89,7 @@ export default function Hero() {
                 delay: 0.2,
                 ease: [0.25, 0.1, 0.25, 1],
               }}
-              className="font-heading leading-[1.05] font-800 text-always-light"
+              className="font-heading leading-[1.05] text-always-light"
               aria-label={`Hi, I'm ${profile.name.first} ${profile.hero.tagline[0]} ${profile.hero.tagline[1]}`}
             >
               <span className="block text-2xl text-always-light/80 sm:text-3xl lg:text-4xl">
@@ -121,7 +121,7 @@ export default function Hero() {
               className="mt-6 max-w-xl text-base leading-relaxed text-always-light/65 lg:mt-8 lg:text-lg"
             >
               {blurbParts[0]}
-              <span className="font-600 text-sunbeam">
+              <span className="text-sunbeam">
                 {profile.hero.blurbHighlight}
               </span>
               {blurbParts[1]}
@@ -135,7 +135,7 @@ export default function Hero() {
             >
               <MagneticButton
                 onClick={scrollToExperience}
-                className="brutal-btn rounded-xl bg-mint px-8 py-4 font-heading text-sm font-700 text-always-dark lg:px-10 lg:py-5 lg:text-base"
+                className="brutal-btn rounded-xl bg-mint px-8 py-4 font-heading text-sm text-always-dark lg:px-10 lg:py-5 lg:text-base"
               >
                 See my work ↓
               </MagneticButton>
@@ -144,7 +144,7 @@ export default function Hero() {
                 href={profile.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="brutal-btn rounded-xl bg-always-light px-8 py-4 font-heading text-sm font-700 text-always-dark lg:px-10 lg:py-5 lg:text-base"
+                className="brutal-btn rounded-xl bg-always-light px-8 py-4 font-heading text-sm text-always-dark lg:px-10 lg:py-5 lg:text-base"
               >
                 Resume ↗
               </MagneticButton>

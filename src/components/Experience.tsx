@@ -23,7 +23,7 @@ export default function Experience() {
           transition={{ duration: 0.5 }}
           className="mb-8 lg:mb-12"
         >
-          <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider text-mint uppercase">
+          <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs tracking-wider text-mint uppercase">
             Experience
           </h2>
         </motion.div>
@@ -52,11 +52,11 @@ export default function Experience() {
                 <div className="p-6 pl-8 lg:p-8 lg:pl-10">
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <h3 className="font-heading text-2xl font-800 text-dark lg:text-3xl">
+                      <h3 className="font-heading text-2xl text-dark lg:text-3xl">
                         {exp.company}
                       </h3>
                       {exp.badge && (
-                        <span className="rounded-md border-2 border-always-dark bg-sunbeam px-3 py-1 font-mono text-xs font-500 text-always-dark">
+                        <span className="rounded-md border-2 border-always-dark bg-sunbeam px-3 py-1 font-mono text-xs text-always-dark">
                           {exp.badge}
                         </span>
                       )}
@@ -84,10 +84,10 @@ export default function Experience() {
                         }
                       >
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                          <h4 className="font-heading text-base font-600 text-dark/70 lg:text-lg">
+                          <h4 className="font-heading text-base text-dark/70 lg:text-lg">
                             {role.title}
                           </h4>
-                          <span className="w-fit rounded-md bg-dark/5 px-3 py-1 font-mono text-sm font-500 text-dark">
+                          <span className="w-fit rounded-md bg-dark/5 px-3 py-1 font-mono text-sm text-dark">
                             {role.period}
                           </span>
                         </div>
@@ -113,7 +113,7 @@ export default function Experience() {
                     {exp.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-md border-2 border-dark/15 bg-mint/20 px-3 py-1 font-mono text-xs font-500 text-dark transition-colors duration-300 group-hover:border-dark/25 group-hover:bg-mint/30"
+                        className="rounded-md border-2 border-dark/15 bg-mint/20 px-3 py-1 font-mono text-xs text-dark transition-colors duration-300 group-hover:border-dark/25 group-hover:bg-mint/30"
                       >
                         {t}
                       </span>

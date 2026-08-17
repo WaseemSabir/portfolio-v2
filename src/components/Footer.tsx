@@ -2,7 +2,7 @@ export default function Footer() {
   return (
     <footer className="w-full border-t-2 border-always-dark bg-always-dark px-8 py-6 lg:px-16">
       <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-4 sm:flex-row">
-        <p className="font-heading text-sm font-500 text-always-light/60">
+        <p className="font-heading text-sm text-always-light/60">
           © 2026 Waseem Sabir
         </p>
 

@@ -46,7 +46,7 @@ function ProjectCard({ project }: { project: (typeof allProjects)[number] }) {
       <div
         className={`flex min-h-[4rem] items-center justify-between rounded-t-[calc(1rem-2.5px)] px-6 py-4 ${COLOR_MAP[project.color] || "bg-mint"}`}
       >
-        <span className="font-mono text-xs font-500 tracking-wider text-always-dark uppercase">
+        <span className="font-mono text-xs tracking-wider text-always-dark uppercase">
           {"tagline" in project ? project.tagline : ""}
         </span>
         <ArrowIcon className="shrink-0 text-always-dark/40 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-always-dark" />
@@ -55,14 +55,14 @@ function ProjectCard({ project }: { project: (typeof allProjects)[number] }) {
       {/* Content */}
       <div className="flex flex-1 flex-col justify-between p-6">
         <div>
-          <h3 className="font-heading text-xl font-800 break-words [overflow-wrap:anywhere] text-dark lg:text-2xl">
+          <h3 className="font-heading text-xl break-words [overflow-wrap:anywhere] text-dark lg:text-2xl">
             {project.title}
           </h3>
           {/* Metric sits on its own row in the same spot on every card.
               Rendered invisibly when absent so descriptions stay aligned. */}
           <div className="mt-2 flex">
             <span
-              className={`rounded-md border-2 border-always-dark bg-sunbeam px-2.5 py-0.5 font-mono text-[11px] font-500 text-always-dark ${metric ? "" : "invisible"}`}
+              className={`rounded-md border-2 border-always-dark bg-sunbeam px-2.5 py-0.5 font-mono text-[11px] text-always-dark ${metric ? "" : "invisible"}`}
             >
               {metric ?? "—"}
             </span>
@@ -76,7 +76,7 @@ function ProjectCard({ project }: { project: (typeof allProjects)[number] }) {
           {project.tech.map((t) => (
             <span
               key={t}
-              className="rounded-md border-2 border-dark/10 px-2.5 py-0.5 font-mono text-[11px] font-500 text-dark/70"
+              className="rounded-md border-2 border-dark/10 px-2.5 py-0.5 font-mono text-[11px] text-dark/70"
             >
               {t}
             </span>
@@ -136,7 +136,7 @@ export default function Projects() {
           transition={{ duration: 0.5 }}
           className="mb-8 lg:mb-12"
         >
-          <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider text-lavender uppercase">
+          <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs tracking-wider text-lavender uppercase">
             Projects
           </h2>
         </motion.div>
@@ -199,7 +199,7 @@ export default function Projects() {
         >
           <button
             onClick={expanded ? handleCollapse : () => setExpanded(true)}
-            className="brutal-btn rounded-xl bg-bg px-8 py-4 font-heading text-sm font-700 text-dark"
+            className="brutal-btn rounded-xl bg-bg px-8 py-4 font-heading text-sm text-dark"
           >
             {expanded ? "Show less" : "More projects"}
           </button>

@@ -52,7 +52,7 @@ export default function Writing({ posts }: { posts: PostMeta[] }) {
           transition={{ duration: 0.5 }}
           className="mb-8 lg:mb-12"
         >
-          <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider uppercase text-coral">
+          <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs tracking-wider uppercase text-coral">
             Writing
           </h2>
         </motion.div>
@@ -92,7 +92,7 @@ export default function Writing({ posts }: { posts: PostMeta[] }) {
                   ))}
 
                   <span
-                    className={`ml-auto rounded-full px-3 py-0.5 font-mono text-[10px] font-500 tracking-wider uppercase ${TAG_COLORS[post.color] || TAG_COLORS.mint}`}
+                    className={`ml-auto rounded-full px-3 py-0.5 font-mono text-[10px] tracking-wider uppercase ${TAG_COLORS[post.color] || TAG_COLORS.mint}`}
                   >
                     {post.tag}
                   </span>
@@ -101,7 +101,7 @@ export default function Writing({ posts }: { posts: PostMeta[] }) {
                 {/* Content */}
                 <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
                   <div>
-                    <h3 className="font-heading text-xl leading-snug font-800 text-dark sm:text-2xl lg:text-[1.6rem] lg:leading-snug">
+                    <h3 className="font-heading text-xl leading-snug text-dark sm:text-2xl lg:text-[1.6rem] lg:leading-snug">
                       {post.title}
                     </h3>
                     <p className="mt-4 line-clamp-4 text-[15px] leading-relaxed text-text-muted">
@@ -110,14 +110,14 @@ export default function Writing({ posts }: { posts: PostMeta[] }) {
                   </div>
 
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                    <div className="flex items-center gap-3 font-mono text-sm font-500 text-text-muted">
+                    <div className="flex items-center gap-3 font-mono text-sm text-text-muted">
                       <span>{formatDate(post.date)}</span>
                       <span className="text-dark/20">/</span>
                       <span>{post.readingTime} min read</span>
                     </div>
                     <Link
                       href={`/writing/${post.slug}`}
-                      className="link-fancy font-heading text-sm font-700 text-dark"
+                      className="link-fancy font-heading text-sm text-dark"
                     >
                       Read post &rarr;
                     </Link>
@@ -138,7 +138,7 @@ export default function Writing({ posts }: { posts: PostMeta[] }) {
         >
           <Link
             href="/writing"
-            className="brutal-btn inline-block rounded-xl bg-bg px-8 py-4 font-heading text-sm font-700 text-dark"
+            className="brutal-btn inline-block rounded-xl bg-bg px-8 py-4 font-heading text-sm text-dark"
           >
             Explore all posts
           </Link>

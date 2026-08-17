@@ -66,7 +66,7 @@ export default function Navbar() {
               <li key={id}>
                 <button
                   onClick={() => handleClick(id)}
-                  className={`group relative px-3 py-1.5 font-heading text-[15px] font-600 transition-colors duration-300 ${
+                  className={`group relative px-3 py-1.5 font-heading text-[15px] transition-colors duration-300 ${
                     solid
                       ? "text-dark hover:text-dark"
                       : "text-always-light/70 hover:text-always-light"
@@ -74,7 +74,7 @@ export default function Navbar() {
                 >
                   <span className="inline-flex items-center">
                     <span
-                      className={`inline-block -translate-x-2 font-mono text-sm font-500 opacity-0 transition-all duration-250 ease-out group-hover:translate-x-0 group-hover:opacity-100 ${
+                      className={`inline-block -translate-x-2 font-mono text-sm opacity-0 transition-all duration-250 ease-out group-hover:translate-x-0 group-hover:opacity-100 ${
                         solid ? "text-coral" : "text-mint"
                       }`}
                     >
@@ -82,7 +82,7 @@ export default function Navbar() {
                     </span>
                     <span className="px-0.5">{label}</span>
                     <span
-                      className={`inline-block translate-x-2 font-mono text-sm font-500 opacity-0 transition-all duration-250 ease-out group-hover:translate-x-0 group-hover:opacity-100 ${
+                      className={`inline-block translate-x-2 font-mono text-sm opacity-0 transition-all duration-250 ease-out group-hover:translate-x-0 group-hover:opacity-100 ${
                         solid ? "text-coral" : "text-mint"
                       }`}
                     >
@@ -165,7 +165,7 @@ export default function Navbar() {
                   <li key={id}>
                     <button
                       onClick={() => handleClick(id)}
-                      className={`w-full rounded-lg px-4 py-3 text-left font-heading text-lg font-600 transition-colors ${
+                      className={`w-full rounded-lg px-4 py-3 text-left font-heading text-lg transition-colors ${
                         isActive
                           ? "bg-coral/15 text-dark"
                           : "text-dark hover:bg-dark/5"

@@ -22,10 +22,10 @@ export default function BlogPage() {
       <div className="relative mx-auto max-w-[1400px]">
         {/* Header */}
         <div className="mb-12">
-          <span className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider uppercase text-coral">
+          <span className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs tracking-wider uppercase text-coral">
             Writing
           </span>
-          <h1 className="mt-6 font-heading text-4xl font-800 text-dark sm:text-5xl">
+          <h1 className="mt-6 font-heading text-4xl text-dark sm:text-5xl">
             All Posts
           </h1>
           <p className="mt-3 max-w-xl text-lg text-text-muted">

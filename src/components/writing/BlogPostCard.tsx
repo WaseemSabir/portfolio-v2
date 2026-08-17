@@ -24,7 +24,7 @@ export default function BlogPostCard({ post }: { post: PostMeta }) {
               <span key={dot} className={`h-3.5 w-3.5 rounded-full ${dot}`} />
             ))}
             <span
-              className={`ml-auto rounded-full px-3 py-0.5 font-mono text-[10px] font-500 tracking-wider uppercase ${TAG_COLORS[post.color] || TAG_COLORS.mint}`}
+              className={`ml-auto rounded-full px-3 py-0.5 font-mono text-[10px] tracking-wider uppercase ${TAG_COLORS[post.color] || TAG_COLORS.mint}`}
             >
               {post.tag}
             </span>
@@ -33,7 +33,7 @@ export default function BlogPostCard({ post }: { post: PostMeta }) {
           {/* Content */}
           <div className="flex flex-1 flex-col justify-between p-6 sm:p-8">
             <div>
-              <h2 className="font-heading text-xl leading-snug font-800 text-dark sm:text-2xl">
+              <h2 className="font-heading text-xl leading-snug text-dark sm:text-2xl">
                 {post.title}
               </h2>
               <p className="mt-4 line-clamp-3 text-[15px] leading-relaxed text-text-muted">
@@ -42,7 +42,7 @@ export default function BlogPostCard({ post }: { post: PostMeta }) {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 pt-6">
-              <div className="flex items-center gap-3 font-mono text-sm font-500 text-text-muted">
+              <div className="flex items-center gap-3 font-mono text-sm text-text-muted">
                 <span>
                   {new Date(post.date).toLocaleDateString("en-US", {
                     year: "numeric",
@@ -53,7 +53,7 @@ export default function BlogPostCard({ post }: { post: PostMeta }) {
                 <span className="text-dark/20">/</span>
                 <span>{post.readingTime} min read</span>
               </div>
-              <span className="link-fancy font-heading text-sm font-700 text-dark">
+              <span className="link-fancy font-heading text-sm text-dark">
                 Read post &rarr;
               </span>
             </div>

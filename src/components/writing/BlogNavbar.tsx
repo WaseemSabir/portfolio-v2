@@ -12,7 +12,7 @@ export default function BlogNavbar() {
         <Link
           href="/"
           aria-label={`${profile.name.full} — home`}
-          className="group font-heading text-base font-700 tracking-tight text-dark transition-colors duration-300"
+          className="group font-heading text-base tracking-tight text-dark transition-colors duration-300"
         >
           <span className="inline-flex items-baseline">
             <span>{profile.name.full}</span>
@@ -25,14 +25,14 @@ export default function BlogNavbar() {
         <div className="flex items-center gap-4">
           <Link
             href="/writing"
-            className="group font-heading text-[15px] font-600 text-dark transition-colors duration-300"
+            className="group font-heading text-[15px] text-dark transition-colors duration-300"
           >
             <span className="inline-flex items-center">
-              <span className="inline-block -translate-x-2 font-mono text-sm font-500 text-coral opacity-0 transition-all duration-250 ease-out group-hover:translate-x-0 group-hover:opacity-100">
+              <span className="inline-block -translate-x-2 font-mono text-sm text-coral opacity-0 transition-all duration-250 ease-out group-hover:translate-x-0 group-hover:opacity-100">
                 [
               </span>
               <span className="px-0.5">All Posts</span>
-              <span className="inline-block translate-x-2 font-mono text-sm font-500 text-coral opacity-0 transition-all duration-250 ease-out group-hover:translate-x-0 group-hover:opacity-100">
+              <span className="inline-block translate-x-2 font-mono text-sm text-coral opacity-0 transition-all duration-250 ease-out group-hover:translate-x-0 group-hover:opacity-100">
                 ]
               </span>
             </span>

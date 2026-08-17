@@ -46,7 +46,7 @@ export default function Contact() {
               transition={{ duration: 0.5 }}
               className="mb-8 lg:mb-12"
             >
-              <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider text-sunbeam uppercase">
+              <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs tracking-wider text-sunbeam uppercase">
                 Get in Touch
               </h2>
             </motion.div>
@@ -56,7 +56,7 @@ export default function Contact() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{ duration: 0.6 }}
-              className="font-heading text-4xl leading-tight font-800 text-dark sm:text-5xl lg:text-7xl"
+              className="font-heading text-4xl leading-tight text-dark sm:text-5xl lg:text-7xl"
             >
               Let&apos;s build
               <br />
@@ -95,7 +95,7 @@ export default function Contact() {
             >
               <button
                 onClick={handleCopy}
-                className="brutal-btn flex items-center gap-3 rounded-xl bg-dark px-8 py-4 font-heading text-base font-700 text-bg"
+                className="brutal-btn flex items-center gap-3 rounded-xl bg-dark px-8 py-4 font-heading text-base text-bg"
               >
                 {copied ? (
                   <>
@@ -118,7 +118,7 @@ export default function Contact() {
                 href={profile.resumePath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="brutal-btn rounded-xl bg-bg px-8 py-4 font-heading text-base font-700 text-dark"
+                className="brutal-btn rounded-xl bg-bg px-8 py-4 font-heading text-base text-dark"
               >
                 Resume ↗
               </a>
@@ -133,7 +133,7 @@ export default function Contact() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="lg:w-[300px] lg:flex-shrink-0 lg:pt-3"
           >
-            <p className="font-mono text-xs font-500 tracking-wider text-dark/70 uppercase">
+            <p className="font-mono text-xs tracking-wider text-dark/70 uppercase">
               Find me elsewhere
             </p>
             <div className="mt-5 flex flex-wrap gap-4 lg:flex-col lg:gap-4">
@@ -143,7 +143,7 @@ export default function Contact() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="brutal-btn flex items-center justify-between gap-6 rounded-xl bg-bg px-6 py-3.5 font-heading text-sm font-700 text-dark"
+                  className="brutal-btn flex items-center justify-between gap-6 rounded-xl bg-bg px-6 py-3.5 font-heading text-sm text-dark"
                 >
                   {label}
                   <span aria-hidden="true">↗</span>

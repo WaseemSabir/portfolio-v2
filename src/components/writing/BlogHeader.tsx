@@ -17,18 +17,18 @@ export default function BlogHeader({ meta }: { meta: PostMeta }) {
 
       {/* Tag */}
       <span
-        className={`inline-block rounded-full px-3 py-1 font-mono text-xs font-500 tracking-wider uppercase ${TAG_COLORS[meta.color] || TAG_COLORS.mint}`}
+        className={`inline-block rounded-full px-3 py-1 font-mono text-xs tracking-wider uppercase ${TAG_COLORS[meta.color] || TAG_COLORS.mint}`}
       >
         {meta.tag}
       </span>
 
       {/* Title */}
-      <h1 className="mt-4 font-heading text-3xl leading-tight font-800 text-dark sm:text-4xl lg:text-5xl lg:leading-tight">
+      <h1 className="mt-4 font-heading text-3xl leading-tight text-dark sm:text-4xl lg:text-5xl lg:leading-tight">
         {meta.title}
       </h1>
 
       {/* Meta */}
-      <div className="mt-4 flex items-center gap-3 font-mono text-sm font-500 text-text-muted">
+      <div className="mt-4 flex items-center gap-3 font-mono text-sm text-text-muted">
         <time dateTime={meta.date}>{formattedDate}</time>
         <span className="text-dark/20">/</span>
         <span>{meta.readingTime} min read</span>

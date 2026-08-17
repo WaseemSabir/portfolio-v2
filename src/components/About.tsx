@@ -8,7 +8,7 @@ function renderBoldText(text: string) {
   const parts = text.split(/\*\*(.+?)\*\*/g);
   return parts.map((part, i) =>
     i % 2 === 1 ? (
-      <strong key={i} className="font-600 text-dark">
+      <strong key={i} className="text-dark">
         {part}
       </strong>
     ) : (
@@ -36,7 +36,7 @@ export default function About() {
           transition={{ duration: 0.5 }}
           className="mb-8 lg:mb-12"
         >
-          <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs font-700 tracking-wider text-sunbeam uppercase">
+          <h2 className="tag-tilt inline-block rounded-lg border-2 border-always-dark bg-always-dark px-5 py-2 font-heading text-xs tracking-wider text-sunbeam uppercase">
             About Me
           </h2>
         </motion.div>
@@ -87,7 +87,7 @@ export default function About() {
               </div>
 
               {/* Corner location label */}
-              <div className="absolute -bottom-3 -right-3 rounded-md border-2 border-always-dark bg-coral px-3 py-1 font-mono text-[11px] font-500 text-always-dark shadow-[var(--shadow-brutal-sm)]">
+              <div className="absolute -bottom-3 -right-3 rounded-md border-2 border-always-dark bg-coral px-3 py-1 font-mono text-[11px] text-always-dark shadow-[var(--shadow-brutal-sm)]">
                 Lahore, PK
               </div>
             </div>

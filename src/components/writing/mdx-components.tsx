@@ -12,7 +12,7 @@ function slugify(text: string): string {
 export const mdxComponents: MDXComponents = {
   h1: (props: ComponentPropsWithoutRef<"h1">) => (
     <h1
-      className="mt-12 mb-4 font-heading text-4xl leading-tight font-800 text-dark"
+      className="mt-12 mb-4 font-heading text-4xl leading-tight text-dark"
       {...props}
     />
   ),
@@ -22,14 +22,14 @@ export const mdxComponents: MDXComponents = {
       <h2
         id={id}
         // Short coral rule above, echoing the color bar in BlogHeader
-        className="relative mt-14 mb-5 pt-6 font-heading text-3xl leading-snug font-700 text-dark before:absolute before:top-0 before:left-0 before:h-[5px] before:w-12 before:rounded-full before:bg-coral before:content-['']"
+        className="relative mt-14 mb-5 pt-6 font-heading text-3xl leading-snug text-dark before:absolute before:top-0 before:left-0 before:h-[5px] before:w-12 before:rounded-full before:bg-coral before:content-['']"
         {...props}
       />
     );
   },
   h3: (props: ComponentPropsWithoutRef<"h3">) => (
     <h3
-      className="mt-10 mb-3 font-heading text-2xl leading-snug font-700 text-dark"
+      className="mt-10 mb-3 font-heading text-2xl leading-snug text-dark"
       {...props}
     />
   ),
@@ -38,7 +38,7 @@ export const mdxComponents: MDXComponents = {
   ),
   a: (props: ComponentPropsWithoutRef<"a">) => (
     <a
-      className="link-fancy font-500 text-coral-deep"
+      className="link-fancy text-coral-deep"
       target={props.href?.startsWith("http") ? "_blank" : undefined}
       rel={props.href?.startsWith("http") ? "noopener noreferrer" : undefined}
       {...props}
@@ -62,7 +62,7 @@ export const mdxComponents: MDXComponents = {
     const isBlock = (props as Record<string, unknown>)["data-language"] !== undefined;
     if (!isBlock) {
       return (
-        <code className="rounded-md bg-dark/5 px-1.5 py-0.5 font-mono text-[0.9em] font-400 text-dark dark:bg-dark/20">
+        <code className="rounded-md bg-dark/5 px-1.5 py-0.5 font-mono text-[0.9em] text-dark dark:bg-dark/20">
           {props.children}
         </code>
       );
@@ -84,7 +84,7 @@ export const mdxComponents: MDXComponents = {
     </div>
   ),
   strong: (props: ComponentPropsWithoutRef<"strong">) => (
-    <strong className="font-700 text-dark" {...props} />
+    <strong className="text-dark" {...props} />
   ),
   hr: () => <hr className="my-10 border-t-[2px] border-dark/10" />,
   img: (props: ComponentPropsWithoutRef<"img">) => (
