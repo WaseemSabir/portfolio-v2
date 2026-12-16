@@ -1,36 +1,31 @@
-# waseemsabir.com
+# [Waseem Sabir](https://www.waseemsabir.com)
 
-Source code for my personal portfolio — [waseemsabir.com](https://waseemsabir.com).
+Personal portfolio and engineering notes built with Next.js 16, React 19, TypeScript and CSS. The homepage and posts render as static HTML. Fonts are served locally, and the theme follows the system until a visitor chooses a preference.
 
-Built with Next.js, React, Tailwind CSS, and Framer Motion. Features a dark/light theme with an interactive desk lamp, smooth scroll-based animations, and a fully data-driven architecture (all content lives in JSON files under `src/data/`).
+## Run locally
 
-## Getting Started
+Use Node.js 22 and npm.
 
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [localhost:3000](http://localhost:3000). To check a production build, run the following commands.
 
-## Production Build
-
-```bash
+```sh
+npm run lint
 npm run build
 npm start
 ```
 
-## Customisation
+## Update the site
 
-All personal content — profile info, experience, projects, articles, and SEO metadata — is stored as JSON in `src/data/`. Edit those files to make the site your own.
-
-## Tech Stack
-
-- [Next.js 16](https://nextjs.org/) with Turbopack
-- [React 19](https://react.dev/)
-- [Tailwind CSS 4](https://tailwindcss.com/)
-- [Framer Motion](https://motion.dev/)
-- TypeScript
+- Edit the profile, work history and project list in `src/content/*.json`. The introduction, illustrated case studies and contribution links live in `src/components/Hero.tsx`, `Work.tsx` and `About.tsx`.
+- Add trusted, local MDX files to `src/content/writing/`. The filename becomes the public slug. Use lowercase letters, numbers and hyphens. Keep existing filenames stable when revising a post.
+- Set `title`, `description`, `tag` and a quoted ISO `date` in the front matter. Add `updated` for a revision or set `published: false` for a draft. Check the featured links in `Work.tsx` when unpublishing an article.
+- Set the canonical origin in `src/content/seo.json`. The sitemap, page metadata and social previews use the same post data.
+- The public résumé has its own LaTeX source in `resume/`. Build it with the commands at the top of the file and check the one-page PDF in `public/` before committing it.
 
 ## License
 
