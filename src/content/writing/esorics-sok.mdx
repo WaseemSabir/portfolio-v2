@@ -1,81 +1,31 @@
 ---
-title: "SoK: A Tale of Reduction, Security, and Correctness"
-description: "Published at ESORICS 2023. Co-authored with SRI International, Georgia Tech, Stony Brook & U. of Arizona — evaluating C/C++ software debloating tools."
+title: "DebloatBench and the dot in grep"
+description: "Looking back at DebloatBench, the benchmark I helped build to compare tools that remove unused code from C and C++ programs."
 date: "2023-09-25"
+updated: "2026-12-17"
 tag: "Research"
 color: "lavender"
 published: true
 ---
 
-In September 2023, our paper was published at **ESORICS** (European Symposium on Research in Computer Security), one of the top-tier venues for security research. The work was a collaboration between researchers at SRI International, Georgia Institute of Technology, Stony Brook University, the University of Arizona, and myself.
+Give `grep -F` a search string containing a full stop and it looks for a literal dot. Give the same string to `grep -E` and the dot can match almost any character.
 
-## The Problem: Software Bloat
+Now suppose you only ever use `grep -F`. A tool that trims unused code from programs could reasonably remove support for regular expressions. How would you check that the copy of `grep` you got back still works?
 
-Modern software ships with far more code than any single deployment actually uses. A web server might include support for dozens of protocols, a media library bundles codecs for formats nobody requests, and standard libraries carry functions that never get called.
+Try searching for `a.b` in a file whose only line is `axb`. The fixed-string version should find nothing. Search only for ordinary words and both versions could give you the same answers.
 
-This isn't just a storage problem — it's a **security** problem. Every line of unused code is attack surface. CVEs regularly target features that the vast majority of deployments never invoke. The Heartbleed vulnerability in OpenSSL, for instance, exploited a feature (TLS heartbeats) that most servers didn't need.
+## Deciding what to keep
 
-**Software debloating** aims to fix this: automatically remove code that isn't needed for a specific deployment configuration, reducing the attack surface without changing functionality.
+I helped build DebloatBench, the benchmarking framework behind a paper I co-authored for ESORICS 2023. We compared four tools that remove unused code at different stages. Chisel works on source code, Occam on a compiler's intermediate representation, Razor on executable files and Piece-wise on libraries as they load.
 
-## What We Evaluated
+The unit of comparison was a *variant*, a program paired with the behaviour we wanted to keep. Fixed-string search and extended regular expressions were separate variants of `grep` in the study.
 
-Our systematization of knowledge (SoK) evaluated the landscape of C/C++ debloating tools across three dimensions:
+That definition let us ask the same question of tools that took quite different inputs. We wrote adapters to translate a common description of each variant into the format each tool expected. We also kept cases used to guide the tools separate from the tests we used to check their output.
 
-1. **Reduction** — How much code does the tool actually remove?
-2. **Security** — Does debloating meaningfully reduce the attack surface (CVEs, gadgets)?
-3. **Correctness** — Does the debloated program still behave correctly?
+## The result I still think about
 
-We tested **10 debloating tools** against a common benchmark suite, applying each tool to real-world programs like Nginx, SQLite, and cURL. The evaluation was deliberately adversarial — we didn't just check if the debloated program passed its own test suite, we probed for subtle behavioral differences.
+Across the ten command-line utilities in [our comparison](https://www.csl.sri.com/users/gehani/papers/ESORICS-2023.Debloat.pdf#page=9), Chisel shrank binaries the most on average. Its output passed 80.4% of the correctness tests. Occam and Piece-wise passed every test we ran on those utilities. We reported results for graphical and network applications separately because the tools struggled to produce comparable outputs for them.
 
-```text
-Tools evaluated:
-├── Static analysis-based
-│   ├── CHISEL
-│   ├── RAZOR
-│   └── OCCAM
-├── Dynamic trace-based
-│   ├── PIECE-WISE
-│   ├── BinRec
-│   └── TRIMMER
-└── Hybrid approaches
-    ├── LMCAS
-    ├── DEBLOAT
-    ├── BLADE
-    └── C-Reduce (baseline)
-```
+We also timed the tools and ran them in combination. Some combinations beat the best individual tool on our security measures, which looked at the variety of short instruction sequences left available for code reuse attacks. The [paper in the ESORICS proceedings](https://link.springer.com/chapter/10.1007/978-3-031-51482-1_12) covers those experiments.
 
-## Key Findings
-
-### The Reduction-Correctness Trade-off
-
-The tools that achieved the most aggressive reduction were also the most likely to break program semantics. This isn't surprising in hindsight, but the degree of the trade-off was striking.
-
-Dynamic trace-based tools, which observe program execution on sample inputs and remove unexercised code, achieved impressive reduction ratios. But they're fundamentally limited by the completeness of their training inputs. Miss an edge case in your traces, and the debloated program silently drops functionality.
-
-### Security Gains Are Real but Nuanced
-
-Debloating does remove real CVEs. We found that aggressive debloating of Nginx eliminated code associated with several known vulnerabilities. However, the **gadget reduction** (ROP/JOP gadgets available to an attacker) was less consistent than the raw code reduction might suggest. Critical gadgets in core code paths tend to survive debloating since, by definition, those paths are used.
-
-### Correctness Is the Hard Part
-
-The most concerning finding: several tools produced debloated binaries that passed standard test suites but exhibited **subtle behavioral differences** under adversarial testing. These weren't crashes — they were silent semantic changes.
-
-For instance, one debloated version of a parser would accept malformed input that the original correctly rejected. Another silently dropped error logging, making the program *appear* to work while losing observability.
-
-## Our Contribution
-
-Beyond the empirical evaluation, we proposed a **framework for evaluating debloating tools** that considers:
-
-- **Functional correctness** — not just test-suite pass rates, but semantic equivalence under diverse inputs
-- **Security metrics** — CVE elimination, gadget surface reduction, and preservation of security checks
-- **Practicality** — build system integration, scalability to large codebases, and maintenance burden
-
-We also identified open research questions: How do you verify that debloating preserves security-critical error handling? Can formal methods provide guarantees that testing can't? How should debloating interact with ongoing software updates?
-
-## Reflections
-
-Working on this paper was my entry point into academic security research. The rigor required — every claim backed by data, every methodology decision justified — shaped how I think about engineering problems too.
-
-The core lesson translates directly to software design: **removing code is a security improvement, but only if you can prove you removed the right code.** This applies whether you're debloating a binary or refactoring a codebase. Every deletion needs confidence in its correctness.
-
-The paper is available in the ESORICS 2023 proceedings for those interested in the full methodology and results.
+Looking back, I'd put the test cases right beside the percentages. A perfect score tells me a lot more once I know whether anyone tried the dot.

@@ -1,138 +1,35 @@
 ---
-title: "Domain-Driven Design in Practice: Lessons from Scaling a B2B Platform"
-description: "How we structured a codebase serving 30K+ daily users using bounded contexts, aggregates, and event-driven architecture."
+title: "How much room does an order take?"
+description: "At Tajir, we had to decide when to stop taking orders before we knew how the warehouse would pack them."
 date: "2024-03-15"
+updated: "2026-12-17"
 tag: "Architecture"
 color: "mint"
 published: true
 ---
 
-When our B2B platform at Tajir hit 30,000 daily active users, the codebase started showing cracks. Features that should have taken days were taking weeks. A change in the order module would mysteriously break inventory sync. The classic signs of a monolith in distress.
+One of my favourite changes to our packing system at Tajir was letting the warehouse use more bins.
 
-We decided to restructure around **Domain-Driven Design** — not because it was trendy, but because our domain was genuinely complex. Distribution logistics across Pakistan, with thousands of retailers, multiple warehouses, and a fleet of delivery vehicles, demanded clear boundaries.
+Small orders used to go into separate bins. Even a nearly empty bin took up a full slot on a truck. In 2026, I designed and rolled out bin sharing with the team. Packing several shops' orders into the same bin gave us about **17% more delivery capacity** with the same fleet.
 
-## Bounded Contexts: Drawing the Lines
+## When a bin is worth saving
 
-The first and most impactful decision was identifying our bounded contexts. We landed on four:
+The app stops taking next-day orders when we think the fleet is full. Overestimate the space we've used and we close early. Underestimate it and we can take orders we won't have room to deliver.
 
-- **Catalog** — product definitions, pricing tiers, regional availability
-- **Orders** — cart, checkout, payment status
-- **Fulfillment** — warehouse picking, route assignment, delivery tracking
-- **Identity** — retailers, sales agents, roles and permissions
+Consider a pair of small orders that can share a bin. Put them on different trucks and each needs its own slot. At cutoff, we don't yet know which truck either order will be on.
 
-Each context owns its data and exposes a clear API boundary. No shared database tables. This felt painful at first — we had to duplicate some product data in the fulfillment context — but it eliminated an entire class of coupling bugs.
+That made me wary of treating space as a property of an order. The products can stay exactly the same while the space we need changes with the rest of the load.
 
-```typescript
-// Each context defines its own product representation
-// Catalog's view: full product detail
-interface CatalogProduct {
-  id: string;
-  name: string;
-  description: string;
-  priceTiers: PriceTier[];
-  categories: string[];
-  availability: RegionalAvailability[];
-}
+## A forecast and a packing list
 
-// Fulfillment's view: only what's needed for picking/delivery
-interface FulfillmentItem {
-  productId: string;
-  name: string;
-  sku: string;
-  weight: number;
-  dimensions: Dimensions;
-  warehouseLocation: string;
-}
-```
+We gave the cutoff forecast and the overnight packing plan different jobs. The forecast estimates which orders are likely to travel together. The overnight plan has the actual routes. Both use the same code to decide which orders can share a bin.
 
-## Aggregates: Protecting Invariants
+Before changing a packing rule, we replayed past days to check that we could reproduce the original packing decisions. Then we could try the new rule on the same loads and count the bins we'd save.
 
-Within each context, we defined **aggregates** — clusters of entities that change together and enforce business rules. The `Order` aggregate was our most instructive example.
+We also compared each day's forecast at cutoff with the space those orders needed once we knew the routes. I cared about the direction of the error each day. Closing early on Monday and overbooking on Tuesday can look just fine on average.
 
-An order isn't just a list of line items. It has invariants: minimum order value per region, maximum weight per delivery vehicle, credit limit checks. By modeling `Order` as an aggregate root, all mutations go through methods that enforce these rules:
+## After routing
 
-```typescript
-class Order {
-  private items: OrderItem[] = [];
-  private status: OrderStatus = "draft";
+Once we know there's a spare slot on a truck and a bin available, we can give a shop its own bin. That's one less order for the delivery person to separate out at the kerb.
 
-  addItem(product: OrderableProduct, quantity: number): void {
-    if (this.status !== "draft") {
-      throw new OrderModificationError("Cannot modify a submitted order");
-    }
-
-    const existing = this.items.find((i) => i.productId === product.id);
-    if (existing) {
-      existing.quantity += quantity;
-    } else {
-      this.items.push(new OrderItem(product, quantity));
-    }
-
-    this.enforceMinimumOrderValue();
-    this.enforceWeightLimit();
-  }
-
-  submit(creditCheck: CreditCheckResult): void {
-    this.enforceMinimumOrderValue();
-    this.enforceWeightLimit();
-
-    if (!creditCheck.approved) {
-      throw new CreditLimitExceededError(creditCheck.availableCredit);
-    }
-
-    this.status = "submitted";
-    this.addDomainEvent(new OrderSubmittedEvent(this.id, this.items));
-  }
-}
-```
-
-## Event-Driven Communication
-
-Contexts communicate through **domain events**, not direct calls. When an order is submitted, the fulfillment context reacts to `OrderSubmittedEvent` by creating a picking task. The catalog context listens to update demand forecasting.
-
-We used a simple in-process event bus initially, then migrated to Kafka as we split into services:
-
-```typescript
-// Domain event published by Orders context
-interface OrderSubmittedEvent {
-  type: "order.submitted";
-  orderId: string;
-  items: Array<{ productId: string; quantity: number }>;
-  retailerId: string;
-  deliveryAddress: Address;
-  timestamp: Date;
-}
-
-// Fulfillment context subscribes and reacts
-class FulfillmentEventHandler {
-  async handle(event: OrderSubmittedEvent): Promise<void> {
-    const pickingTask = PickingTask.createFrom(event);
-    await this.pickingTaskRepository.save(pickingTask);
-    await this.routePlanner.assignToNextAvailableRoute(pickingTask);
-  }
-}
-```
-
-The key insight: events should carry enough data for the consumer to act **without calling back** to the producer. This keeps contexts decoupled even under load.
-
-## What We Got Wrong
-
-Not everything was smooth. A few lessons from our mistakes:
-
-1. **Over-granular contexts early on.** We initially split "Catalog" into "Products" and "Pricing" — two contexts that changed together constantly. We merged them back within a month.
-
-2. **Anemic domain models.** Our first pass had entities that were just data bags with getters/setters. The real value came when we moved business logic *into* the domain objects.
-
-3. **Ignoring the ubiquitous language.** Engineers called it a "shipment," operations called it a "dispatch," and the database called it a "delivery_batch." We burned a week on a bug that was really just a naming confusion.
-
-## The Payoff
-
-Six months after the restructuring:
-
-- **Deployment frequency** went from weekly to multiple times per day
-- **Incident rate** for cross-module bugs dropped by roughly 70%
-- **Onboarding time** for new engineers halved — each context is understandable in isolation
-
-DDD isn't a silver bullet. It adds upfront modeling cost and introduces data duplication. But for a domain as complex as B2B distribution logistics, having explicit boundaries and a shared language between engineers and domain experts was transformative.
-
-The codebase went from "don't touch that, it might break something" to "I own this context and I know exactly what changes are safe." That confidence is worth the investment.
+We kept track of how many bins the load needed with sharing, even when we sent more out. Otherwise, the next time we checked the forecast, we'd count a choice we made for the driver's convenience as a forecasting error.
