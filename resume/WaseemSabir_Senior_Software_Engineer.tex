@@ -1,0 +1,111 @@
+% Build from the repository root with TeX Live and Source Sans Pro.
+%   build=$(mktemp -d)
+%   name=WaseemSabir_Senior_Software_Engineer
+%   pdflatex -halt-on-error -output-directory="$build" "resume/$name.tex"
+%   cp "$build/$name.pdf" public/
+\documentclass[letterpaper,11pt]{article}
+\usepackage[hmargin=39pt,top=34pt,bottom=25pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[default,proportional]{sourcesanspro}
+\usepackage{enumitem,xcolor}
+\usepackage{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\definecolor{Ink}{HTML}{142B41}
+\definecolor{Teal}{HTML}{006662}
+\definecolor{Muted}{HTML}{43576A}
+\definecolor{Rule}{HTML}{A5C7C5}
+\hypersetup{pdftitle={Waseem Sabir - Senior Software Engineer},
+  pdfauthor={Waseem Sabir},pdflang={en},colorlinks=true,urlcolor=Teal}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{label=\textcolor{Teal}{\textbullet},leftmargin=13pt,
+  labelsep=5pt,topsep=1.5pt,itemsep=2.2pt,parsep=0pt,partopsep=0pt}
+
+% Keep the reading order linear, including dates and contact details.
+\newcommand{\sep}{\enspace\textcolor{Teal}{\textperiodcentered}\enspace}
+\newcommand{\heading}[1]{%
+  \par\addvspace{10pt}%
+  {\fontsize{12.5}{14}\selectfont\bfseries\color{Teal}#1\quad
+    \color{Rule}\leaders\hrule height 3.7pt depth -3.2pt\hfill\kern0pt\par}%
+  \vspace{3pt}}
+\newcommand{\position}[3]{%
+  \par\addvspace{5pt}%
+  {\fontsize{11.8}{14}\selectfont\bfseries #1}\sep #2%
+  \hfill\textcolor{Muted}{#3}\par}
+\newcommand{\entry}[4]{%
+  \par\addvspace{4pt}%
+  \textbf{\href{#1}{#2}}\hfill\textcolor{Muted}{#3}\par
+  \begin{itemize}\item #4\end{itemize}}
+\newcommand{\skill}[2]{\makebox[103pt][l]{\textbf{#1}}#2\par}
+
+\begin{document}
+\color{Ink}\raggedright
+\hyphenpenalty=10000
+\fontsize{11}{13.5}\selectfont
+
+{\fontsize{29}{32}\selectfont\bfseries Waseem Sabir\par}
+\vspace{3pt}
+{\fontsize{14}{16}\selectfont Senior Software Engineer\sep Backend \& Full Stack}%
+\hfill\textcolor{Muted}{Lahore, Pakistan}\par
+\vspace{4pt}
+\href{mailto:waseemsabir99@gmail.com}{waseemsabir99@gmail.com}\hfill
+\href{https://github.com/waseemsabir}{github.com/waseemsabir}\hfill
+\href{https://www.linkedin.com/in/waseemsabir01/}{linkedin.com/in/waseemsabir01}\hfill
+\href{https://waseemsabir.com}{waseemsabir.com}\par
+
+\heading{Experience}
+\position{Senior Software Engineer}{Tajir (YC W20)}{Dec 2023 -- Present}
+\begin{itemize}
+  \item Lead a team of four engineers building Tajir's order-to-delivery platform with Python, PostgreSQL and React. It processes \textbf{10K+ orders a day} and serves \textbf{30K+ daily active retailers}.
+  \item Designed and rolled out a packing system that lets orders from several stores share a delivery bin. This increased capacity by \textbf{about 17\%} with the same fleet.
+  \item Built adapters for the PyVRP route optimizer and led the rollout of automated route planning on Google Cloud Run. The new routes cut travel distance by \textbf{12\%}.
+  \item Automated brand labeling with an LLM pipeline and checked its accuracy with evaluations and regression tests.
+  \item Launched a Next.js portal where consignment vendors set prices and track stock, sales and payouts.
+\end{itemize}
+
+\position{Software Engineer}{Tajir}{Jun 2022 -- Dec 2023}
+\begin{itemize}
+  \item Built GPS tracking and route optimization tools that cut fuel spending by \textbf{about 15\%} and increased the delivery acceptance rate by \textbf{6\%}.
+  \item Integrated QuickBooks to automate vendor payments, including tax withholding and payment clearance.
+\end{itemize}
+
+\position{Software Engineer}{Elevate Security\sep Remote}{Sep 2021 -- May 2022}
+\begin{itemize}
+  \item Added Redis caching and rebuilt data pipelines, reducing p95 API response times by \textbf{30\%}.
+  \item Traced production issues reported by enterprise customers to their root causes and shipped fixes.
+\end{itemize}
+
+\heading{Open Source \& Research}
+\entry{https://github.com/sinaptik-ai/pandas-ai/pull/126}
+  {PandasAI}{Python}
+  {Added support for Google PaLM so users could query data in natural language.}
+\entry{https://github.com/ng-select/ng-select/pull/2245}
+  {ng-select}{Angular}
+  {Added keyboard support for the Clear button so users can reset selections without a mouse.}
+\entry{https://link.springer.com/chapter/10.1007/978-3-031-51482-1_12}
+  {SoK: A Tale of Reduction, Security, and Correctness}{ESORICS 2023\sep Springer}
+  {Co-authored the paper and helped build DebloatBench, a benchmark for C/C++ software debloating tools.}
+
+\heading{Projects}
+\entry{https://apps.apple.com/us/app/talkio-now/id6759683352}
+  {Talkio Now}{React Native\sep Python}
+  {Shipped an iOS app that turns short videos into interactive language lessons with translations and quizzes.}
+\entry{https://safeherit.com/}
+  {SafeHerit}{Client-side encryption}
+  {Built an estate planning vault that encrypts records on the user's device and limits what each recipient can see.}
+\entry{https://managemydojo.com/}
+  {Manage My Dojo}{React\sep Django}
+  {Developed software for martial arts schools to track attendance, manage Stripe billing and record in-person sales.}
+
+\heading{Education}
+\textbf{Lahore University of Management Sciences (LUMS)}\sep BS in Computer Science\hfill\textcolor{Muted}{May 2022}\par
+Dean's Honour List\sep Teaching assistant for Advanced Programming and Algorithms\par
+
+\heading{Technical Skills}
+\skill{Languages}{Python, TypeScript, JavaScript, SQL, Kotlin, Go}
+\skill{Backend \& data}{FastAPI, Django, Node.js, PostgreSQL, SQLAlchemy, Redis, Kafka}
+\skill{Web \& mobile}{React, Next.js, Angular, React Native, Flutter, Android}
+\skill{AI}{OpenAI and Claude APIs, MCP servers, LLM evaluation and regression testing}
+\skill{Cloud \& testing}{Google Cloud, AWS, Docker, Kubernetes, GitHub Actions, pytest, Vitest, Playwright}
+\end{document}
