@@ -1,31 +1,15 @@
 {
-  "name": {
-    "first": "Waseem",
-    "full": "Waseem Sabir"
-  },
+  "name": "Waseem Sabir",
   "title": "Senior Software Engineer",
+  "location": "Lahore, Pakistan",
   "resumePath": "/WaseemSabir_Senior_Software_Engineer.pdf",
   "email": "waseemsabir99@gmail.com",
-  "image": {
-    "src": "/WaseemSabir.jpeg",
-    "alt": "Waseem Sabir, Senior Software Engineer"
-  },
-  "links": [
-    { "label": "GitHub", "href": "https://github.com/waseemsabir" },
-    { "label": "LinkedIn", "href": "https://linkedin.com/in/waseemsabir01" },
-    { "label": "Twitter", "href": "https://x.com/WaseemSabir01" }
-  ],
-  "hero": {
-    "tagline": ["& I build things", "that scale."],
-    "blurb": "I'm the tech lead for a team of four at Tajir (YC W20), building the order-to-delivery platform behind 100K+ stores across Pakistan. Backend, web, or mobile — whatever the problem needs.",
-    "blurbHighlight": "Tajir (YC W20)"
-  },
+  "github": "https://github.com/WaseemSabir",
+  "linkedin": "https://www.linkedin.com/in/waseemsabir01/",
+  "description": "Waseem Sabir is a senior software engineer based in Lahore. He leads a team at Tajir and writes about backend systems, logistics and software security.",
   "about": [
-    "I'm a software engineer who likes owning problems end to end. At **Tajir (YC W20)** I lead a team of four on the order-to-delivery platform serving 100K+ stores — which in practice means Python services, React dashboards, and Android and Flutter apps, often in the same week. I studied CS at **LUMS**.",
-    "I care more about systems that hold up in production than clever code, and lately a lot of that has meant shipping real **LLM pipelines** rather than demos. Outside of work I contribute to open source — **PandasAI** and **ng-select** — and published research at **ESORICS 2023**."
-  ],
-  "meta": {
-    "title": "Waseem Sabir — Senior Software Engineer",
-    "description": "Senior Software Engineer working across backend, web, and mobile. Tech lead at Tajir (YC W20), the B2B distribution platform serving 100K+ stores."
-  }
+    "I’m based in Lahore, Pakistan, and I’ve spent the past five years building products at startups. I enjoy figuring out where a seemingly simple task gets complicated for the person doing it.",
+    "That usually starts with watching how someone works and asking a lot of questions. I like staying involved through design, implementation and rollout, then going back to see what actually got easier.",
+    "I work mostly with Python, TypeScript, PostgreSQL and Google Cloud. Lately I’ve been exploring how to evaluate AI features as the data they see in production changes."
+  ]
 }

@@ -1,31 +1,29 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import rehypePrettyCode from "rehype-pretty-code";
-import { mdxComponents } from "./mdx-components";
 
-interface Props {
-  source: string;
-}
-
-export default function MDXContent({ source }: Props) {
+export default function MDXContent({ source }: { source: string }) {
   return (
-    <div className="prose-brutal">
+    <div className="prose">
       <MDXRemote
         source={source}
-        components={mdxComponents}
+        components={{
+          h2: ({ children }) => (
+            <h2
+              id={
+                typeof children === "string"
+                  ? children.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+                  : undefined
+              }
+            >
+              {children}
+            </h2>
+          ),
+        }}
         options={{
           mdxOptions: {
             remarkPlugins: [remarkGfm],
-            rehypePlugins: [
-              [
-                rehypePrettyCode,
-                {
-                  theme: "github-dark",
-                  keepBackground: false,
-                  defaultLang: "plaintext",
-                },
-              ],
-            ],
+            rehypePlugins: [[rehypePrettyCode, { theme: "github-dark" }]],
           },
         }}
       />

@@ -6,21 +6,21 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "keywords": [
     "portfolio",
     "nextjs",
     "react",
-    "tailwindcss",
-    "framer-motion",
     "typescript"
   ],
   "author": "Waseem Sabir",
   "license": "MIT",
   "dependencies": {
-    "framer-motion": "^12.38.0",
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/manrope": "^5.3.2",
     "gray-matter": "^4.0.3",
+    "lucide-react": "^1.93.0",
     "next": "^16.2.1",
     "next-mdx-remote": "^6.0.0",
     "react": "^19.2.4",
@@ -30,14 +30,11 @@
     "shiki": "^4.0.2"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.2.2",
     "@types/node": "^25.5.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.4",
     "eslint-config-next": "^16.2.1",
-    "postcss": "^8.5.8",
-    "tailwindcss": "^4.2.2",
     "typescript": "^5.9.3"
   }
 }

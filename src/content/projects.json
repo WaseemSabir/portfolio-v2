@@ -1,118 +1,30 @@
-{
-  "featured": [
-    {
-      "id": "talkio-now",
-      "title": "Talkio Now",
-      "tagline": "AI language lessons from short videos",
-      "description": "An AI iOS app turning short videos into interactive language lessons. React Native, Python backend.",
-      "metric": "4.8★ App Store",
-      "tech": ["React Native", "Python", "iOS", "LLM"],
-      "color": "lavender",
-      "link": "https://apps.apple.com/us/app/talkio-now/id6759683352"
-    },
-    {
-      "id": "safeherit",
-      "title": "SafeHerit",
-      "tagline": "Zero-knowledge estate planning vault",
-      "description": "A zero-knowledge estate-planning vault with per-recipient access control. Keys never leave your device.",
-      "tech": ["Angular", "TypeScript", "Node.js", "Serverless", "Firebase"],
-      "color": "mint",
-      "link": "https://safeherit.com"
-    },
-    {
-      "id": "managemydojo",
-      "title": "Manage My Dojo",
-      "tagline": "SaaS for martial arts schools",
-      "description": "Runs Stripe billing, attendance, video courses, and point-of-sale in one platform.",
-      "tech": [
-        "React",
-        "TypeScript",
-        "Django REST",
-        "Stripe",
-        "PostgreSQL",
-        "Docker"
-      ],
-      "color": "coral",
-      "link": "https://app.managemydojo.com"
-    }
-  ],
-  "other": [
-    {
-      "id": "pandasai",
-      "title": "PandasAI",
-      "tagline": "Open-source AI data analysis",
-      "description": "Added Google Gemini and PaLM LLM integrations to an open-source AI data-analysis library.",
-      "metric": "23K+ stars",
-      "tech": ["Python", "LLM", "AI"],
-      "color": "coral",
-      "link": "https://github.com/sinaptik-ai/pandas-ai"
-    },
-    {
-      "id": "ng-select",
-      "title": "ng-select",
-      "tagline": "Popular Angular select component",
-      "description": "Fixed keyboard navigation bugs in a widely used Angular select component.",
-      "metric": "400K+ npm",
-      "tech": ["Angular", "TypeScript"],
-      "color": "sky",
-      "link": "https://github.com/ng-select/ng-select"
-    },
-    {
-      "id": "battery-helper",
-      "title": "BatteryPermissionHelper",
-      "tagline": "Android battery optimization library",
-      "description": "Created and maintain a Kotlin library that stops Android apps being killed by OEM battery managers.",
-      "metric": "20K+ downloads",
-      "tech": ["Android", "Kotlin"],
-      "color": "mint",
-      "link": "https://github.com/waseemsabir/BatteryPermissionHelper"
-    },
-    {
-      "id": "hackathon",
-      "title": "Blockchain Marketplace",
-      "tagline": "IEEE & Stacks Hackathon winner",
-      "description": "Won the 2021 IEEE & Stacks Hackathon by building a marketplace on a custom blockchain.",
-      "metric": "1st of 75",
-      "tech": ["Blockchain", "Web3"],
-      "color": "sunbeam",
-      "link": "https://github.com/waseemsabir"
-    },
-    {
-      "id": "workire",
-      "title": "Workire",
-      "tagline": "Job portal with career tools",
-      "description": "A job portal connecting seekers and employers, with career tools, a blog, and an AI resume builder.",
-      "metric": "90+ Lighthouse",
-      "tech": ["AngularJS", "Django", "Python", "AWS"],
-      "color": "sky",
-      "link": "https://github.com/WaseemSabir/Project-workire"
-    },
-    {
-      "id": "writebook",
-      "title": "WriteBook",
-      "tagline": "Write and collaborate on books",
-      "description": "An app for writing and managing documents with section and sub-section hierarchy.",
-      "tech": ["AngularJS", "Django", "Python", "GCP"],
-      "color": "lavender",
-      "link": "https://github.com/WaseemSabir/Writebook"
-    },
-    {
-      "id": "linkedin-intros",
-      "title": "LinkedIn Intros",
-      "tagline": "Find shared LinkedIn connections",
-      "description": "Finds close mutual connections between you and a target LinkedIn user, with scheduled runs and saved lists.",
-      "tech": ["Selenium", "TypeScript", "Docker", "GCP"],
-      "color": "mint",
-      "link": "https://github.com/WaseemSabir/LinkedIn-Intros"
-    },
-    {
-      "id": "firestore_size",
-      "title": "Firestore Size",
-      "tagline": "Calculate Firestore document size",
-      "description": "A Python library that estimates Firestore document size, useful for storage cost analysis.",
-      "tech": ["Python", "Open Source"],
-      "color": "coral",
-      "link": "https://github.com/WaseemSabir/firestore_size"
-    }
-  ]
-}
+[
+  {
+    "title": "Talkio Now",
+    "description": "I built an iOS app that turns short videos into interactive language lessons.",
+    "context": "React Native · Python",
+    "period": "Sep 2025 – Feb 2026",
+    "link": "https://apps.apple.com/us/app/talkio-now/id6759683352"
+  },
+  {
+    "title": "SafeHerit",
+    "description": "An estate planning vault that encrypts documents on the owner’s device and gives each recipient separate access.",
+    "context": "Web · Client-side encryption",
+    "period": "Apr – Oct 2024",
+    "link": "https://safeherit.com/"
+  },
+  {
+    "title": "Manage My Dojo",
+    "description": "A platform for martial arts schools to manage courses, attendance, recurring payments and in-person sales.",
+    "context": "React · Django · Stripe",
+    "period": "Jun 2023 – Mar 2024",
+    "link": "https://managemydojo.com/"
+  },
+  {
+    "title": "BatteryPermissionHelper",
+    "description": "An Android library that guides users to the right battery settings for their phone manufacturer.",
+    "context": "Kotlin · Android",
+    "period": "Jan 2023 – Present",
+    "link": "https://github.com/WaseemSabir/BatteryPermissionHelper"
+  }
+]

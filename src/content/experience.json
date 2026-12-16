@@ -1,59 +1,55 @@
 [
   {
-    "id": "tajir",
     "company": "Tajir",
-    "badge": "YC W20",
-    "descriptor": "B2B distribution platform serving 100K+ stores",
-    "location": "Lahore, PK",
+    "note": "YC W20",
+    "location": "Lahore, Pakistan",
     "roles": [
       {
-        "id": "tajir-senior",
         "title": "Senior Software Engineer",
-        "period": "Dec 2023 — Present",
+        "period": "Dec 2023 – Present",
         "highlights": [
-          "Tech lead for a team of 4 engineers building Tajir's order-to-delivery platform (Python, React/TypeScript, Kotlin Android), serving 30K+ daily active retailers and processing 10K+ orders a day",
-          "Took delivery from 6 to 7 days a week, rebuilding shift planning, vehicle assignment, and dispatch to support it; Sundays now carry 14% of weekly orders with no loss in weekday volume",
-          "Automated brand labeling across an 18K+ SKU catalog with an LLM pipeline, from prototype to production",
-          "Rebuilt the retailer app in Flutter in 3 weeks using agentic coding workflows, shipping Tajir's first iOS app"
+          "Lead a team of four on an ordering and delivery platform used by 30,000+ retailers every day.",
+          "Built the PyVRP adapters and led the rollout of automated route planning on Google Cloud Run.",
+          "Built a Next.js portal where consignment vendors set prices and track stock, sales and payouts.",
+          "Automated product brand labeling with a language model and built regression tests to catch errors before release."
         ]
       },
       {
-        "id": "tajir-swe",
         "title": "Software Engineer",
-        "period": "June 2022 — Dec 2023",
+        "period": "Jun 2022 – Dec 2023",
         "highlights": [
-          "Built fleet GPS tracking and route optimization, cutting fuel spend about 15% and lifting delivery acceptance 6%",
-          "Automated Tajir's vendor payments, integrating QuickBooks and building withholding-tax and clearance handling"
+          "Built fleet GPS tracking and improved routing, cutting fuel spend by about 15% and increasing delivery acceptance by 6%.",
+          "Automated vendor payments with QuickBooks, including withholding tax and payment clearance."
         ]
       }
-    ],
-    "tech": [
-      "Python",
-      "TypeScript",
-      "React",
-      "Kotlin",
-      "Android",
-      "Flutter",
-      "LLM Pipelines"
     ]
   },
   {
-    "id": "elevate",
     "company": "Elevate Security",
-    "badge": "Acquired by Mimecast",
-    "descriptor": "Human risk management platform",
-    "location": "Remote (US)",
+    "note": "Acquired by Mimecast",
+    "location": "Remote",
     "roles": [
       {
-        "id": "elevate-swe",
         "title": "Software Engineer",
-        "period": "Sept 2021 — May 2022",
+        "period": "Sep 2021 – May 2022",
         "highlights": [
-          "Cut p95 API response times 30% by adding Redis caching and rebuilding the platform's legacy data pipelines",
-          "Owned production support for enterprise customers, taking issues from first report to root-cause fix"
+          "Cut p95 API response times by 30% with Redis caching and a rebuild of the data pipelines.",
+          "Handled production issues for enterprise customers, from the first report through the fix."
         ]
       }
-    ],
-    "tech": ["Python", "Django", "Redis", "REST APIs", "Data Pipelines"]
+    ]
+  },
+  {
+    "company": "Manaky, Inc.",
+    "location": "Remote",
+    "roles": [
+      {
+        "title": "Software Engineer Intern",
+        "period": "Jul – Sep 2021",
+        "highlights": [
+          "Built a booking experience for cultural activities in React and integrated payments, helping increase online transactions by 23%."
+        ]
+      }
+    ]
   }
 ]
