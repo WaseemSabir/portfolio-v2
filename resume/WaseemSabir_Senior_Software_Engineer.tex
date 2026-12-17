@@ -1,111 +1,218 @@
-% Build from the repository root with TeX Live and Source Sans Pro.
+% Portfolio resume based on the PK V2 template. From the repository root:
 %   build=$(mktemp -d)
 %   name=WaseemSabir_Senior_Software_Engineer
-%   pdflatex -halt-on-error -output-directory="$build" "resume/$name.tex"
+%   latexmk -pdf -halt-on-error -outdir="$build" "resume/$name.tex"
 %   cp "$build/$name.pdf" public/
-\documentclass[letterpaper,11pt]{article}
-\usepackage[hmargin=39pt,top=34pt,bottom=25pt]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage[default,proportional]{sourcesanspro}
-\usepackage{enumitem,xcolor}
-\usepackage{hyperref}
-\input{glyphtounicode}
-\pdfgentounicode=1
-\definecolor{Ink}{HTML}{142B41}
-\definecolor{Teal}{HTML}{006662}
-\definecolor{Muted}{HTML}{43576A}
-\definecolor{Rule}{HTML}{A5C7C5}
-\hypersetup{pdftitle={Waseem Sabir - Senior Software Engineer},
-  pdfauthor={Waseem Sabir},pdflang={en},colorlinks=true,urlcolor=Teal}
-\pagestyle{empty}
-\setlength{\parindent}{0pt}
-\setlist[itemize]{label=\textcolor{Teal}{\textbullet},leftmargin=13pt,
-  labelsep=5pt,topsep=1.5pt,itemsep=2.2pt,parsep=0pt,partopsep=0pt}
 
-% Keep the reading order linear, including dates and contact details.
-\newcommand{\sep}{\enspace\textcolor{Teal}{\textperiodcentered}\enspace}
-\newcommand{\heading}[1]{%
-  \par\addvspace{10pt}%
-  {\fontsize{12.5}{14}\selectfont\bfseries\color{Teal}#1\quad
-    \color{Rule}\leaders\hrule height 3.7pt depth -3.2pt\hfill\kern0pt\par}%
-  \vspace{3pt}}
-\newcommand{\position}[3]{%
-  \par\addvspace{5pt}%
-  {\fontsize{11.8}{14}\selectfont\bfseries #1}\sep #2%
-  \hfill\textcolor{Muted}{#3}\par}
-\newcommand{\entry}[4]{%
-  \par\addvspace{4pt}%
-  \textbf{\href{#1}{#2}}\hfill\textcolor{Muted}{#3}\par
-  \begin{itemize}\item #4\end{itemize}}
-\newcommand{\skill}[2]{\makebox[103pt][l]{\textbf{#1}}#2\par}
+\documentclass[letterpaper,11pt]{article}
+% Packages, layout, and resume macros.
+\usepackage{lmodern}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\setlength{\footskip}{5pt}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.6in}
+\addtolength{\textheight}{1.25in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensure that the generated PDF is machine-readable/ATS parsable
+\pdfgentounicode=1
+
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \hspace{8pt}\textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+% Company anchor line for entries with one or more stacked roles:
+% #1 = company (pass \textbf yourself, descriptor optional), #2 = location
+\newcommand{\resumeCompanyHeading}[2]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      #1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+% A role line under a company heading: #1 = title, #2 = dates
+\newcommand{\resumeRole}[2]{
+    \vspace{1pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \hspace{8pt}\textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-6pt}}
+
+% Tailor per application: mirror the posting's title here.
+\newcommand{\resumeTagline}{Senior Software Engineer $\cdot$ Backend \& Full Stack}
+\newcommand{\resumeLocation}{Lahore, Pakistan}
 
 \begin{document}
-\color{Ink}\raggedright
-\hyphenpenalty=10000
-\fontsize{11}{13.5}\selectfont
 
-{\fontsize{29}{32}\selectfont\bfseries Waseem Sabir\par}
-\vspace{3pt}
-{\fontsize{14}{16}\selectfont Senior Software Engineer\sep Backend \& Full Stack}%
-\hfill\textcolor{Muted}{Lahore, Pakistan}\par
-\vspace{4pt}
-\href{mailto:waseemsabir99@gmail.com}{waseemsabir99@gmail.com}\hfill
-\href{https://github.com/waseemsabir}{github.com/waseemsabir}\hfill
-\href{https://www.linkedin.com/in/waseemsabir01/}{linkedin.com/in/waseemsabir01}\hfill
-\href{https://waseemsabir.com}{waseemsabir.com}\par
+% Header
+\begin{center}
+    \textbf{\Huge Waseem Sabir} \\ \vspace{2pt}
+    \small \resumeTagline \\ \vspace{1pt}
+    \small\textit{\resumeLocation} $|$ \small +92 315 1156034 $|$ \href{mailto:waseemsabir99@gmail.com}{\underline{waseemsabir99@gmail.com}} \\ \vspace{1pt}
+    \small \href{https://github.com/waseemsabir}{\underline{github.com/waseemsabir}} $|$
+    \href{https://www.linkedin.com/in/waseemsabir01/}{\underline{linkedin.com/in/waseemsabir01}} $|$
+    \href{https://waseemsabir.com}{\underline{\vphantom{g}waseemsabir.com}}
+\end{center}
+\section{Experience}
+  \resumeSubHeadingListStart
 
-\heading{Experience}
-\position{Senior Software Engineer}{Tajir (YC W20)}{Dec 2023 -- Present}
-\begin{itemize}
-  \item Lead a team of four engineers building Tajir's order-to-delivery platform with Python, PostgreSQL and React. It processes \textbf{10K+ orders a day} and serves \textbf{30K+ daily active retailers}.
-  \item Designed and rolled out a packing system that lets orders from several stores share a delivery bin. This increased capacity by \textbf{about 17\%} with the same fleet.
-  \item Built adapters for the PyVRP route optimizer and led the rollout of automated route planning on Google Cloud Run. The new routes cut travel distance by \textbf{12\%}.
-  \item Automated brand labeling with an LLM pipeline and checked its accuracy with evaluations and regression tests.
-  \item Launched a Next.js portal where consignment vendors set prices and track stock, sales and payouts.
-\end{itemize}
+    \resumeCompanyHeading
+      {\textbf{Tajir (YC W20)} $|$ \emph{\small B2B distribution platform serving 100K+ stores}}{Lahore, PK}
 
-\position{Software Engineer}{Tajir}{Jun 2022 -- Dec 2023}
-\begin{itemize}
-  \item Built GPS tracking and route optimization tools that cut fuel spending by \textbf{about 15\%} and increased the delivery acceptance rate by \textbf{6\%}.
-  \item Integrated QuickBooks to automate vendor payments, including tax withholding and payment clearance.
-\end{itemize}
+    \resumeRole{Senior Software Engineer}{December 2023 – Present}
+      \resumeItemListStart
+        \resumeItem{Tech lead owning Tajir's order-to-delivery platform (Python, React/TypeScript, Kotlin~Android), powering 30K+ daily active retailers and 10K+ daily orders}
+        \resumeItem{Took delivery from 6 to 7 days a week, rebuilding shift planning, vehicle assignment, and dispatch to support it; Sundays now carry 14\% of weekly orders with no loss in weekday volume}
+        \resumeItem{Designed and rolled out shared delivery bins, increasing capacity by about 17\% with the same fleet}
+        \resumeItem{Built PyVRP adapters and led the rollout of automated routing on Google Cloud Run, \mbox{reducing travel distance by 12\%}}
+        \resumeItem{Automated product brand labeling with an LLM pipeline and built regression tests to catch labeling errors}
+        \resumeItem{Rebuilt Tajir's retailer app in Flutter in three weeks and shipped the company's first iOS app}
+      \resumeItemListEnd
 
-\position{Software Engineer}{Elevate Security\sep Remote}{Sep 2021 -- May 2022}
-\begin{itemize}
-  \item Added Redis caching and rebuilt data pipelines, reducing p95 API response times by \textbf{30\%}.
-  \item Traced production issues reported by enterprise customers to their root causes and shipped fixes.
-\end{itemize}
+    \resumeRole{Software Engineer}{June 2022 – December 2023}
+      \resumeItemListStart
+        \resumeItem{Built fleet GPS tracking and route optimization, cutting fuel spend about 15\% and lifting delivery acceptance 6\%}
+        \resumeItem{Automated Tajir's vendor payments, integrating QuickBooks and building withholding-tax and clearance handling}
+      \resumeItemListEnd
 
-\heading{Open Source \& Research}
-\entry{https://github.com/sinaptik-ai/pandas-ai/pull/126}
-  {PandasAI}{Python}
-  {Added support for Google PaLM so users could query data in natural language.}
-\entry{https://github.com/ng-select/ng-select/pull/2245}
-  {ng-select}{Angular}
-  {Added keyboard support for the Clear button so users can reset selections without a mouse.}
-\entry{https://link.springer.com/chapter/10.1007/978-3-031-51482-1_12}
-  {SoK: A Tale of Reduction, Security, and Correctness}{ESORICS 2023\sep Springer}
-  {Co-authored the paper and helped build DebloatBench, a benchmark for C/C++ software debloating tools.}
+    \vspace{4pt}
+    \resumeCompanyHeading
+      {\textbf{Elevate Security} $|$ \emph{\small human risk management platform, acquired by Mimecast}}{Remote, US}
 
-\heading{Projects}
-\entry{https://apps.apple.com/us/app/talkio-now/id6759683352}
-  {Talkio Now}{React Native\sep Python}
-  {Shipped an iOS app that turns short videos into interactive language lessons with translations and quizzes.}
-\entry{https://safeherit.com/}
-  {SafeHerit}{Client-side encryption}
-  {Built an estate planning vault that encrypts records on the user's device and limits what each recipient can see.}
-\entry{https://managemydojo.com/}
-  {Manage My Dojo}{React\sep Django}
-  {Developed software for martial arts schools to track attendance, manage Stripe billing and record in-person sales.}
+    \resumeRole{Software Engineer}{September 2021 – May 2022}
+      \resumeItemListStart
+        \resumeItem{Cut p95 API response times 30\% by adding Redis caching and rebuilding the platform's legacy data pipelines}
+        \resumeItem{Owned production support for enterprise customers, taking issues from first report to root-cause fix}
+      \resumeItemListEnd
 
-\heading{Education}
-\textbf{Lahore University of Management Sciences (LUMS)}\sep BS in Computer Science\hfill\textcolor{Muted}{May 2022}\par
-Dean's Honour List\sep Teaching assistant for Advanced Programming and Algorithms\par
+  \resumeSubHeadingListEnd
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Lahore University of Management Sciences (LUMS)}{Lahore, PK}
+      {BS Computer Science}{Graduated May 2022}
+      \resumeItemListStart
+        \resumeItem{Dean’s Honour List $|$ Teaching Assistant: Advanced Programming, Algorithms}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+\section{Projects}
+    \resumeSubHeadingListStart
 
-\heading{Technical Skills}
-\skill{Languages}{Python, TypeScript, JavaScript, SQL, Kotlin, Go}
-\skill{Backend \& data}{FastAPI, Django, Node.js, PostgreSQL, SQLAlchemy, Redis, Kafka}
-\skill{Web \& mobile}{React, Next.js, Angular, React Native, Flutter, Android}
-\skill{AI}{OpenAI and Claude APIs, MCP servers, LLM evaluation and regression testing}
-\skill{Cloud \& testing}{Google Cloud, AWS, Docker, Kubernetes, GitHub Actions, pytest, Vitest, Playwright}
+      \resumeProjectHeading
+          {\textbf{\href{https://apps.apple.com/us/app/talkio-now/id6759683352}{Talkio Now}} (4.8/5 on the App Store)}{}
+          \resumeItemListStart
+            \resumeItem{Shipped an iOS app (React Native, Python) that turns short videos into language lessons and quizzes}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{\href{https://safeherit.com/}{SafeHerit}}}{}
+          \resumeItemListStart
+            \resumeItem{Built an estate planning vault that encrypts records on the owner's device and limits what each recipient can see}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{\href{https://managemydojo.com/}{Manage My Dojo}}}{}
+          \resumeItemListStart
+            \resumeItem{Developed React and Django tools for martial arts schools to track attendance, bill via Stripe, and record sales}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+\section{Open Source \& Research}
+    \resumeSubHeadingListStart
+
+      \resumeProjectHeading
+          {\textbf{\href{https://link.springer.com/chapter/10.1007/978-3-031-51482-1_12}{SoK: A Tale of Reduction, Security, and Correctness}}}{\textit{\small ESORICS 2023 $\cdot$ Springer LNCS}}
+          \resumeItemListStart
+            \resumeItem{Co-authored a study of four C/C++ debloating tools and helped build DebloatBench to test correctness}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{\href{https://github.com/sinaptik-ai/pandas-ai/pull/126}{PandasAI}} (23K+ GitHub stars)}{}
+          \resumeItemListStart
+            \resumeItem{Integrated Google PaLM into PandasAI so users could query data frames in plain English}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{\href{https://github.com/WaseemSabir/BatteryPermissionHelper}{BatteryPermissionHelper}} (20K+ downloads)}{}
+          \resumeItemListStart
+            \resumeItem{Created a Kotlin library that detects the device manufacturer and opens the right Android battery settings}
+          \resumeItemListEnd
+
+    \resumeSubHeadingListEnd
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, TypeScript/JavaScript, Kotlin, Go, SQL, C/C++} \\
+     \textbf{Backend \& APIs}{: FastAPI, Django, Flask, Node.js, GraphQL, Stripe, PostgreSQL, MongoDB, Redis} \\
+     \textbf{Frontend \& Mobile}{: React, React Native, Angular, Flutter, Android (Jetpack Compose)} \\
+     \textbf{Infrastructure}{: Docker, Kubernetes, GCP, AWS, Firebase, Terraform, GitHub Actions} \\
+     \textbf{AI/LLM}{: LLM integrations (Gemini, PaLM), production LLM pipelines}
+    \vspace{-4pt}}}
+ \end{itemize}
+
 \end{document}
