@@ -36,6 +36,11 @@
       "link": "https://github.com/WaseemSabir/BatteryPermissionHelper"
     },
     {
+      "title": "Taskly",
+      "description": "An open-source task manager with a native Android app built in Kotlin and a Python backend.",
+      "link": "https://github.com/WaseemSabir/Taskly"
+    },
+    {
       "title": "Workire",
       "description": "A job portal that brings job listings, career articles, and résumé tools together.",
       "link": "https://github.com/WaseemSabir/Project-workire"
