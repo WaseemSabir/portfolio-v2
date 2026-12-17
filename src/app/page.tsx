@@ -1,5 +1,4 @@
 import Hero from "@/components/Hero";
-import Work from "@/components/Work";
 import About from "@/components/About";
 import Experience from "@/components/Experience";
 import Projects from "@/components/Projects";
@@ -34,7 +33,6 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
       />
       <Hero />
-      <Work />
       <Experience />
       <Projects />
       <Writing posts={getAllPosts()} />

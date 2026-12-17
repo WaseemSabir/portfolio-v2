@@ -21,9 +21,9 @@ npm start
 
 ## Update the site
 
-- Edit the profile, work history and project list in `src/content/*.json`. The introduction, illustrated case studies and contribution links live in `src/components/Hero.tsx`, `Work.tsx` and `About.tsx`.
+- Edit the profile, work history and project list in `src/content/*.json`. The introduction and contribution links live in `src/components/Hero.tsx` and `src/components/About.tsx`.
 - Add trusted, local MDX files to `src/content/writing/`. The filename becomes the public slug. Use lowercase letters, numbers and hyphens. Keep existing filenames stable when revising a post.
-- Set `title`, `description`, `tag` and a quoted ISO `date` in the front matter. Add `updated` for a revision or set `published: false` for a draft. Check the featured links in `Work.tsx` when unpublishing an article.
+- Set `title`, `description`, `tag` and a quoted ISO `date` in the front matter. Add `updated` for a revision or set `published: false` for a draft.
 - Set the canonical origin in `src/content/seo.json`. The sitemap, page metadata and social previews use the same post data.
 - The public résumé has its own LaTeX source in `resume/`. Build it with the commands at the top of the file and check the one-page PDF in `public/` before committing it.
 

@@ -50,7 +50,6 @@ export default function Navbar() {
           {open ? <X /> : <Menu />}
         </button>
         <nav id="navigation" aria-label="Main" data-open={open} onClick={() => setOpen(false)}>
-          <Link href="/#work">Work</Link>
           <Link href="/#experience">Experience</Link>
           <Link href="/#projects">Projects</Link>
           <Link href="/writing">Writing</Link>
