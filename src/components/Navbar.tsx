@@ -13,7 +13,7 @@ function changeTheme() {
   }
 }
 
-export default function Navbar() {
+export default function Navbar({ hasPosts }: { hasPosts: boolean }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
 
@@ -52,7 +52,7 @@ export default function Navbar() {
         <nav id="navigation" aria-label="Main" data-open={open} onClick={() => setOpen(false)}>
           <Link href="/#experience">Experience</Link>
           <Link href="/#projects">Projects</Link>
-          <Link href="/writing">Writing</Link>
+          {hasPosts && <Link href="/writing">Writing</Link>}
           <Link href="/#about">About</Link>
           <Link href="#contact">Contact</Link>
         </nav>

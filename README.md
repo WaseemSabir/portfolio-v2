@@ -23,7 +23,7 @@ npm start
 
 - Edit the profile, work history and project list in `src/content/*.json`. The introduction and contribution links live in `src/components/Hero.tsx` and `src/components/About.tsx`.
 - Add trusted, local MDX files to `src/content/writing/`. The filename becomes the public slug. Use lowercase letters, numbers and hyphens. Keep existing filenames stable when revising a post.
-- Set `title`, `description`, `tag` and a quoted ISO `date` in the front matter. Add `updated` for a revision or set `published: false` for a draft.
+- Set `title`, `description`, `tag` and a quoted ISO `date` in the front matter. Add `updated` for a revision or set `published: false` for a draft. The Writing link, homepage section, archive and sitemap entries appear when at least one post is published. Rebuild after changing publication status.
 - Set the canonical origin in `src/content/seo.json`. The sitemap, page metadata and social previews use the same post data.
 - The public résumé has its own LaTeX source in `resume/`. Build it with the commands at the top of the file and check the one-page PDF in `public/` before committing it.
 

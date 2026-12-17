@@ -27,6 +27,9 @@ export async function generateMetadata({ params }: Props) {
 export default async function Article({ params }: Props) {
   const { slug } = await params;
   const { meta, content } = getPostBySlug(slug) ?? notFound();
+  const related = getAllPosts()
+    .filter((post) => post.slug !== slug)
+    .slice(0, 2);
   const url = seo.siteUrl + "/writing/" + slug;
   const schema = {
     "@context": "https://schema.org",
@@ -59,18 +62,17 @@ export default async function Article({ params }: Props) {
         </p>
       </header>
       <MDXContent source={content} />
-      <section className="more">
-        <h2>Keep reading</h2>
-        {getAllPosts()
-          .filter((post) => post.slug !== slug)
-          .slice(0, 2)
-          .map((post) => (
+      {related.length > 0 && (
+        <section className="more">
+          <h2>Keep reading</h2>
+          {related.map((post) => (
             <Link key={post.slug} href={"/writing/" + post.slug}>
               {post.title}
               <ArrowRight />
             </Link>
           ))}
-      </section>
+        </section>
+      )}
     </article>
   );
 }

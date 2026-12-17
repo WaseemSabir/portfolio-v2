@@ -33,6 +33,7 @@ export function getPostBySlug(slug: string) {
 }
 
 export function getAllPosts(): PostMeta[] {
+  if (!fs.existsSync(directory)) return [];
   return fs
     .readdirSync(directory)
     .filter((name) => name.endsWith(".mdx"))

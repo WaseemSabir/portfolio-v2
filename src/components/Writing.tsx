@@ -9,6 +9,7 @@ export default function Writing({
   posts: PostMeta[];
   archive?: boolean;
 }) {
+  if (!posts.length) return null;
   const Heading = archive ? "h2" : "h3";
   return (
     <section id="writing">

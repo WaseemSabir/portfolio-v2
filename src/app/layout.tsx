@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import profile from "@/content/profile.json";
 import seo from "@/content/seo.json";
+import { getAllPosts } from "@/lib/writing";
 import "./globals.css";
 
 const inter = localFont({
@@ -44,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip">
           Skip to content
         </a>
-        <Navbar />
+        <Navbar hasPosts={getAllPosts().length > 0} />
         <main id="main" className="wrap">
           {children}
         </main>
