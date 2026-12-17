@@ -1,30 +1,54 @@
-[
-  {
-    "title": "Talkio Now",
-    "description": "I built an iOS app that turns short videos into interactive language lessons.",
-    "context": "React Native · Python",
-    "period": "Sep 2025 – Feb 2026",
-    "link": "https://apps.apple.com/us/app/talkio-now/id6759683352"
-  },
-  {
-    "title": "SafeHerit",
-    "description": "An estate planning vault that encrypts documents on the owner’s device and gives each recipient separate access.",
-    "context": "Web · Client-side encryption",
-    "period": "Apr – Oct 2024",
-    "link": "https://safeherit.com/"
-  },
-  {
-    "title": "Manage My Dojo",
-    "description": "A platform for martial arts schools to manage courses, attendance, recurring payments and in-person sales.",
-    "context": "React · Django · Stripe",
-    "period": "Jun 2023 – Mar 2024",
-    "link": "https://managemydojo.com/"
-  },
-  {
-    "title": "BatteryPermissionHelper",
-    "description": "An Android library that guides users to the right battery settings for their phone manufacturer.",
-    "context": "Kotlin · Android",
-    "period": "Jan 2023 – Present",
-    "link": "https://github.com/WaseemSabir/BatteryPermissionHelper"
-  }
-]
+{
+  "featured": [
+    {
+      "title": "Talkio Now",
+      "description": "I built an iOS app that turns short videos into interactive language lessons.",
+      "context": "React Native · Python",
+      "period": "Sep 2025 – Feb 2026",
+      "link": "https://apps.apple.com/us/app/talkio-now/id6759683352"
+    },
+    {
+      "title": "Kept",
+      "description": "A native Mac clipboard manager that lets you search, pin, and paste previous clips from the keyboard. Your history stays on your Mac.",
+      "context": "Swift · macOS",
+      "period": "Nov 2026",
+      "link": "https://kept.waseemsabir.com/"
+    },
+    {
+      "title": "SafeHerit",
+      "description": "An estate planning vault that encrypts documents on the owner’s device and gives each recipient separate access.",
+      "context": "Web · Client-side encryption",
+      "period": "Apr – Oct 2024",
+      "link": "https://safeherit.com/"
+    },
+    {
+      "title": "Manage My Dojo",
+      "description": "A platform for martial arts schools to manage courses, attendance, recurring payments and in-person sales.",
+      "context": "React · Django · Stripe",
+      "period": "Jun 2023 – Mar 2024",
+      "link": "https://managemydojo.com/"
+    }
+  ],
+  "more": [
+    {
+      "title": "BatteryPermissionHelper",
+      "description": "An Android library that guides users to the right battery settings for their phone manufacturer.",
+      "link": "https://github.com/WaseemSabir/BatteryPermissionHelper"
+    },
+    {
+      "title": "Workire",
+      "description": "A job portal that brings job listings, career articles, and résumé tools together.",
+      "link": "https://github.com/WaseemSabir/Project-workire"
+    },
+    {
+      "title": "WriteBook",
+      "description": "A collaborative writing app for organizing a book into chapters and sections.",
+      "link": "https://github.com/WaseemSabir/Writebook"
+    },
+    {
+      "title": "Firestore Size",
+      "description": "A Python library for estimating the storage size of a Firestore document.",
+      "link": "https://github.com/WaseemSabir/firestore_size"
+    }
+  ]
+}

@@ -13,9 +13,9 @@ export default function Hero() {
           <span>.</span>
         </h1>
         <p className="lede">
-          I lead a team of four at <strong>Tajir (YC W20)</strong>. We build the systems that take
-          10,000+ orders a day from checkout to delivery. I work across the stack, with a focus on
-          the backend.
+          I’m a senior software engineer at <strong>Tajir (YC W20)</strong>, where I lead a team
+          building the systems behind ordering, fulfillment, and delivery. I work across the stack,
+          with a particular focus on backend systems and applied AI.
         </p>
         <div className="actions">
           <a className="primary" href={profile.resumePath}>

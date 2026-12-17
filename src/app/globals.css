@@ -112,6 +112,25 @@ nav { gap: clamp(20px, 2.6vw, 36px); font-size: 15px; font-weight: 540; }
 .projects h3 svg { width: .85em; height: .85em; vertical-align: baseline; }
 .projects p { margin-bottom: 17px; color: var(--text); flex: 1; }
 .project-meta svg { color: var(--accent); width: 25px; height: 25px; }
+.more-projects { margin-top: 22px; border-block: 1px solid var(--rule); }
+.more-projects summary {
+  display: flex; align-items: center; gap: 10px; padding-block: 19px; cursor: pointer;
+  font: 700 19px/1.4 var(--heading), sans-serif; letter-spacing: -.025em;
+  color: var(--title); list-style: none;
+}
+.more-projects summary::-webkit-details-marker { display: none; }
+.more-projects summary:hover { color: var(--accent); }
+.more-projects summary span {
+  font: 550 13px/24px var(--body), sans-serif; color: var(--muted);
+  background: var(--wash); min-width: 24px; text-align: center; border-radius: 12px;
+}
+.more-projects summary svg { margin-left: auto; color: var(--accent); transition: transform .2s; }
+.more-projects[open] summary svg { transform: rotate(180deg); }
+.more-projects .row { padding-block: 18px; border-bottom: 0; }
+.more-projects .row h3 { font-size: 17px; overflow-wrap: anywhere; }
+@media (min-width: 761px) {
+  .more-projects .row { grid-template-columns: minmax(210px, 26%) 1fr auto; }
+}
 .section-heading { margin-bottom: 32px; }
 .section-heading h2 { margin: 0; }
 .section-heading a, .back { color: var(--accent); font-size: 15px; font-weight: 580; }
