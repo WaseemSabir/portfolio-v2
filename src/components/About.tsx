@@ -6,6 +6,14 @@ export default function About() {
     <>
       <section id="contributions">
         <h2>Open source &amp; research</h2>
+        <a className="row" href="https://link.springer.com/chapter/10.1007/978-3-031-51482-1_12">
+          <h3>ESORICS 2023</h3>
+          <p>
+            Co-authored a paper on software debloating and helped build DebloatBench to test what
+            still works after code is removed.
+          </p>
+          <ArrowUpRight />
+        </a>
         <a className="row" href="https://github.com/sinaptik-ai/pandas-ai/pull/126">
           <h3>PandasAI</h3>
           <p>Added support for Google’s PaLM language model.</p>
@@ -14,14 +22,6 @@ export default function About() {
         <a className="row" href="https://github.com/ng-select/ng-select/pull/2245">
           <h3>ng-select</h3>
           <p>Made the clear button accessible by keyboard.</p>
-          <ArrowUpRight />
-        </a>
-        <a className="row" href="https://link.springer.com/chapter/10.1007/978-3-031-51482-1_12">
-          <h3>ESORICS 2023</h3>
-          <p>
-            Co-authored a paper on software debloating and helped build DebloatBench to test what
-            still works after code is removed.
-          </p>
           <ArrowUpRight />
         </a>
       </section>
