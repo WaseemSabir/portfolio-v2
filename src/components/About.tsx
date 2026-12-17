@@ -31,10 +31,6 @@ export default function About() {
           {profile.about.map((text) => (
             <p key={text}>{text}</p>
           ))}
-          <p>
-            I earned my BS in Computer Science at LUMS in 2022. A year earlier, my team took first
-            place among 75 teams at the IEEE &amp; Stacks Hack4Impact hackathon.
-          </p>
         </div>
       </section>
     </>
