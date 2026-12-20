@@ -23,7 +23,7 @@ export default function Projects() {
         {projects.featured.map(({ title, description, context, link, period }) => {
           const Icon = icons[title] ?? ArrowUpRight;
           return (
-            <a key={title} href={link}>
+            <a key={title} href={link} target="_blank" rel="noopener noreferrer">
               <div className="project-meta">
                 <Icon />
                 <span>{period}</span>
@@ -44,7 +44,7 @@ export default function Projects() {
           <ChevronDown aria-hidden="true" />
         </summary>
         {projects.more.map(({ title, description, link }) => (
-          <a className="row" key={title} href={link}>
+          <a className="row" key={title} href={link} target="_blank" rel="noopener noreferrer">
             <h3>{title}</h3>
             <p>{description}</p>
             <ArrowUpRight aria-hidden="true" />
